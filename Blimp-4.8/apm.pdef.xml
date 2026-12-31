@@ -336,122 +336,179 @@
       <param humanName="Camera1 Video Stream IP Address Port" name="VID1_IPPORT" documentation="Video stream IP Address Port" user="Standard">
         <field name="Range">0 65535</field>
       </param>
-      <param humanName="Param Lockdown enable" name="PARAM_LOCK_ENAB" documentation="Param Lockdown enable" user="Standard">
+      <param humanName="Force enable High Latency mode" name="RK9_FORCEHL" documentation="Automatically enables High Latency mode if not already enabled" user="Standard">
+        <values>
+          <value code="0">Disabled</value>
+          <value code="1">Enabled</value>
+          <value code="2">Enabled on telemetry loss</value>
+        </values>
+      </param>
+      <param humanName="Update rate" name="RK9_PERIOD" documentation="When in High Latency mode, send Rockblock updates every N seconds" user="Standard">
+        <field name="Range">0 600</field>
+        <field name="Units">s</field>
+        <field name="UnitText">seconds</field>
+      </param>
+      <param humanName="Display Rockblock debugging text" name="RK9_DEBUG" documentation="Sends Rockblock debug text to GCS via statustexts" user="Standard">
         <values>
           <value code="0">Disabled</value>
           <value code="1">Enabled</value>
         </values>
       </param>
-      <param humanName="EKF Source ExternalNav Innovation Threshold" name="ESRC_EXTN_THRESH" documentation="ExternalNav may be used if innovations are below this threshold" user="Standard">
+      <param humanName="Enable Message transmission" name="RK9_ENABLE" documentation="Enables the Rockblock sending and recieving" user="Standard">
+        <values>
+          <value code="0">Disabled</value>
+          <value code="1">Enabled</value>
+        </values>
+      </param>
+      <param humanName="GCS timeout to start sendin Rockblock messages" name="RK9_TIMEOUT" documentation="If RK9_FORCEHL=2, this is the number of seconds of GCS timeout until High Latency mode is auto-enabled" user="Standard">
+        <field name="Range">0 600</field>
+        <field name="Units">s</field>
+        <field name="UnitText">seconds</field>
+      </param>
+      <param humanName="Rockblock Serial Port" name="RK9_SERPORT" documentation="Serial port number to which the Rockblock is connected.This is the index of the SERIALn_ ports that are set to 28 for &quot;scripting&quot;" user="Standard">
+        <field name="Range">0 8</field>
+      </param>
+      <param humanName="Rockblock Scripting Serial Port" name="RK9_SCRPORT" documentation="Scripting Serial port number to which the Rockblock is connected for HL2 messages This is the index of the SCR_SDEV ports that are set to 2 for &quot;MavlinkHL&quot;" user="Standard">
+        <field name="Range">0 8</field>
+      </param>
+      <param humanName="Rockblock Power Relay" name="RK9_RELAY" documentation="RELAYn output to control Rockblock power. This connects to I_EN on the Rockblock header." user="Standard">
+        <field name="Range">1 8</field>
+      </param>
+      <param humanName="Rockblock booted feedback" name="RK9_BOOTED" documentation="SERVOn GPIO channel that reads the Rockblock booted state. This connects to I_BTD on the Rockblock header. Requires SERVON_FUNCTION=-1" user="Standard">
+        <field name="Range">50 110</field>
+      </param>
+      <param humanName="Activation Function for Terrain Avoidance" name="TA_ACT_FN" documentation="Setting an RC channel's _OPTION to this value will use it for Terrain Avoidance enable/disable">
+        <field name="Range">300 307</field>
+      </param>
+      <param humanName="down distance minimum for Pitching" name="TA_PTCH_DWN_MIN" documentation="If the downward distance is less than this value then start Pitching up to gain altitude.">
+        <field name="Units">m</field>
+        <field name="UnitText">meters</field>
+      </param>
+      <param humanName="forward distance minimum for Pitching" name="TA_PTCH_FWD_MIN" documentation="If the farwardward distance is less than this value then start Pitching up to gain altitude.">
+        <field name="Units">m</field>
+        <field name="UnitText">meters</field>
+      </param>
+      <param humanName="Downward distance minimum Quading" name="TA_QUAD_DWN_MIN" documentation="If the downward distance is less than this value then start Quading up to gain altitude.">
+        <field name="Units">m</field>
+        <field name="UnitText">meters</field>
+      </param>
+      <param humanName="minimum forward distance for Quading" name="TA_QUAD_FWD_MIN" documentation="If the farwardward distance is less than this value then start Quading up to gain altitude.">
+        <field name="Units">m</field>
+        <field name="UnitText">meters</field>
+      </param>
+      <param humanName="minimum ground speed for Pitching" name="TA_PTCH_GSP_MIN" documentation="Minimum Groundspeed (not airspeed) to be flying for Pitching to be used.">
+        <field name="Units">m/s</field>
+        <field name="UnitText">meters per second</field>
+      </param>
+      <param humanName="timeout Pitching" name="TA_PTCH_TIMEOUT" documentation="Minimum down or forward distance must be triggered for more than this many seconds to start Pitching">
+        <field name="Units">s</field>
+        <field name="UnitText">seconds</field>
+      </param>
+      <param humanName="safe distance around home" name="TA_HOME_DIST" documentation="Terrain avoidance will not be applied if the vehicle is less than this distance from home">
+        <field name="Units">m</field>
+        <field name="UnitText">meters</field>
+      </param>
+      <param humanName="ceiling for pitching/quading" name="TA_ALT_MAX" documentation="This is a limit on how high the terrain avoidane will take the vehicle. It acts a failsafe to prevent vertical flyaways.">
+        <field name="Range">20 1000</field>
+        <field name="Units">m</field>
+        <field name="UnitText">meters</field>
+      </param>
+      <param humanName="Maximum Groundspeed" name="TA_GSP_MAX" documentation="This is a limit on how fast in groundspeeed terrain avoidance will take the vehicle. This is to allow for reliable sensor readings. -1 for disabled.">
+        <field name="Range">10 40</field>
+        <field name="Units">m/s</field>
+        <field name="UnitText">meters per second</field>
+      </param>
+      <param humanName="Groudspeed Airbrake limt" name="TA_GSP_AIRBRAKE" documentation="This is the limit for triggering airbrake to slow groundspeed as a difference between the airspeed and groundspeed. -1 for disabled.">
+        <field name="Range">-1 -10</field>
+        <field name="Units">m/s</field>
+        <field name="UnitText">meters per second</field>
+      </param>
+      <param humanName="CMTC Height" name="TA_CMTC_HGT" documentation="The minimum Height above terrain to maintain when following an AUTO mission or RTL. If zero(0) use TA_PTCH_DOW_MIN.">
+        <field name="Units">m</field>
+        <field name="UnitText">meters</field>
+      </param>
+      <param humanName="CMTC Enable" name="TA_CMTC_ENABLE" documentation="Whether to enable Can't Make That Climb while running Terrain Avoidance">
         <field name="Range">0 1</field>
       </param>
-      <param humanName="EKF Source ExternalNav Quality Threshold" name="ESRC_EXTN_QUAL" documentation="ExternalNav may be used if quality is above this threshold" user="Standard">
-        <field name="Range">0 100</field>
-        <field name="Units">%</field>
-        <field name="UnitText">percent</field>
+      <param humanName="Frequency to process avoidance" name="TA_UPDATE_RATE" documentation="Avoidance processing rate">
+        <field name="Units">Hz</field>
+        <field name="UnitText">hertz</field>
       </param>
-      <param humanName="EKF Source OpticalFlow Innovation Threshold" name="ESRC_FLOW_THRESH" documentation="OpticalFlow may be used if innovations are below this threshold" user="Standard">
-        <field name="Range">0 1</field>
-      </param>
-      <param humanName="EKF Source OpticalFlow Quality Threshold" name="ESRC_FLOW_QUAL" documentation="OpticalFlow may be used if quality is above this threshold" user="Standard">
-        <field name="Range">0 100</field>
-        <field name="Units">%</field>
-        <field name="UnitText">percent</field>
-      </param>
-      <param humanName="EKF Source Rangefinder Max" name="ESRC_RNGFND_MAX" documentation="OpticalFlow may be used if rangefinder distance is below this threshold" user="Standard">
-        <field name="Range">0 50</field>
+      <param humanName="CMTC loiter radius" name="TA_CMTC_RAD" documentation="Use this radius for the loiter when trying to gain altitude. If not set or &lt;=0 use WP_LOITER_RAD">
         <field name="Units">m</field>
         <field name="UnitText">meters</field>
       </param>
-      <param humanName="enable web server" name="WEB_ENABLE" documentation="enable web server" user="Standard">
+      <param humanName="AUX function to kill engine" name="THR_KILL_FUNC" documentation="AUX function to kill engine. This can be activated either with a RCn_OPTION and a R/C switch or with a ground station auxilliary function" user="Standard">
+        <field name="Range">300 307</field>
+      </param>
+      <param humanName="PWM on kill active" name="THR_KILL_PWM" documentation="PWM on kill active" user="Standard">
+        <field name="Range">800 2200</field>
+      </param>
+      <param humanName="output channel to change on throttle kill" name="THR_KILL_CHAN" documentation="output channel to change on throttle kill, a value of zero disables the feature" user="Standard">
+        <field name="Range">0 32</field>
+      </param>
+      <param humanName="auxilliary value to kill throttle" name="THR_KILL_VAL" documentation="auxilliary value to kill throttle. Set to 2 to kill the throttle when the auxilliary is high. Set to 0 to kill when auxilliary is low" user="Standard">
+        <field name="Range">0 2</field>
+      </param>
+      <param humanName="throttle kill default value" name="THR_KILL_DEF" documentation="throttle kill default value. The default auxilliary function position on boot" user="Standard">
+        <field name="Range">0 2</field>
+      </param>
+      <param humanName="Plane Follow lost target mode" name="FOLLP_FAIL_MODE" documentation="Mode to switch to if the target is lost (no signal or &gt; FOLL_DIST_MAX). If the vehicle refuses this mode, RTL is used" user="Standard">
         <values>
-          <value code="0">Disabled</value>
-          <value code="1">Enabled</value>
+          <value code="0">Manual</value>
+          <value code="1">CIRCLE</value>
+          <value code="2">STABILIZE</value>
+          <value code="3">TRAINING</value>
+          <value code="4">ACRO</value>
+          <value code="5">FBWA</value>
+          <value code="6">FBWB</value>
+          <value code="7">CRUISE</value>
+          <value code="8">AUTOTUNE</value>
+          <value code="10">Auto</value>
+          <value code="11">RTL</value>
+          <value code="12">Loiter</value>
+          <value code="13">TAKEOFF</value>
+          <value code="17">QSTABILIZE</value>
+          <value code="18">QHOVER</value>
+          <value code="19">QLOITER</value>
+          <value code="20">QLAND</value>
+          <value code="21">QRTL</value>
+          <value code="22">QAUTOTUNE</value>
+          <value code="23">QACRO</value>
+          <value code="24">THERMAL</value>
+          <value code="25">Loiter to QLand</value>
+          <value code="26">AUTOLAND</value>
+          <value code="27">Glide</value>
         </values>
       </param>
-      <param humanName="web server TCP port" name="WEB_BIND_PORT" documentation="web server TCP port" user="Standard">
-        <field name="Range">1 65535</field>
-      </param>
-      <param humanName="web server debugging" name="WEB_DEBUG" documentation="web server debugging" user="Advanced">
-        <values>
-          <value code="0">Disabled</value>
-          <value code="1">Enabled</value>
-        </values>
-      </param>
-      <param humanName="web server block size" name="WEB_BLOCK_SIZE" documentation="web server block size for download" user="Advanced">
-        <field name="Range">1 65535</field>
-      </param>
-      <param humanName="web server timeout" name="WEB_TIMEOUT" documentation="timeout for inactive connections" user="Advanced">
-        <field name="Units">s</field>
-        <field name="UnitText">seconds</field>
-        <field name="Range">0.1 60</field>
-      </param>
-      <param humanName="web server minimum file size for sendfile" name="WEB_SENDFILE_MIN" documentation="sendfile is an offloading mechanism for faster file download. If this is non-zero and the file is larger than this size then sendfile will be used for file download" user="Advanced">
-        <field name="Range">0 10000000</field>
-      </param>
-      <param humanName="Deadreckoning Enable" name="DR_ENABLE" documentation="Deadreckoning Enable" user="Standard">
-        <values>
-          <value code="0">Disabled</value>
-          <value code="1">Enabled</value>
-        </values>
-      </param>
-      <param humanName="Deadreckoning Enable Distance" name="DR_ENABLE_DIST" documentation="Distance from home (in meters) beyond which the dead reckoning will be enabled" user="Standard">
-        <field name="Units">m</field>
-        <field name="UnitText">meters</field>
-      </param>
-      <param humanName="Deadreckoning GPS speed accuracy maximum threshold" name="DR_GPS_SACC_MAX" documentation="GPS speed accuracy maximum, above which deadreckoning home will begin (default is 0.8).  Lower values trigger with good GPS quality, higher values will allow poorer GPS before triggering. Set to 0 to disable use of GPS speed accuracy" user="Standard">
-        <field name="Range">0 10</field>
-      </param>
-      <param humanName="Deadreckoning GPS satellite count min threshold" name="DR_GPS_SAT_MIN" documentation="GPS satellite count threshold below which deadreckoning home will begin (default is 6).  Higher values trigger with good GPS quality, Lower values trigger with worse GPS quality. Set to 0 to disable use of GPS satellite count" user="Standard">
-        <field name="Range">0 30</field>
-      </param>
-      <param humanName="Deadreckoning GPS check trigger seconds" name="DR_GPS_TRIGG_SEC" documentation="GPS checks must fail for this many seconds before dead reckoning will be triggered" user="Standard">
-        <field name="Units">s</field>
-        <field name="UnitText">seconds</field>
-      </param>
-      <param humanName="Deadreckoning Lean Angle" name="DR_FLY_ANGLE" documentation="lean angle (in degrees) during deadreckoning" user="Standard">
-        <field name="Units">deg</field>
-        <field name="UnitText">degrees</field>
-        <field name="Range">0 45</field>
-      </param>
-      <param humanName="Deadreckoning Altitude Min" name="DR_FLY_ALT_MIN" documentation="Copter will fly at at least this altitude (in meters) above home during deadreckoning" user="Standard">
-        <field name="Units">m</field>
-        <field name="UnitText">meters</field>
-        <field name="Range">0 1000</field>
-      </param>
-      <param humanName="Deadreckoning flight timeout" name="DR_FLY_TIMEOUT" documentation="Copter will attempt to switch to NEXT_MODE after this many seconds of deadreckoning.  If it cannot switch modes it will continue in Guided_NoGPS.  Set to 0 to disable timeout" user="Standard">
-        <field name="Units">s</field>
-        <field name="UnitText">seconds</field>
-      </param>
-      <param humanName="Deadreckoning Next Mode" name="DR_NEXT_MODE" documentation="Copter switch to this mode after GPS recovers or DR_FLY_TIMEOUT has elapsed.  Default is 6/RTL.  Set to -1 to return to mode used before deadreckoning was triggered" user="Standard">
-        <values>
-          <value code="2">AltHold</value>
-          <value code="3">Auto</value>
-          <value code="4">Guided</value>
-          <value code="5">Loiter</value>
-          <value code="6">RTL</value>
-          <value code="7">Circle</value>
-          <value code="9">Land</value>
-          <value code="16">PosHold</value>
-          <value code="17">Brake</value>
-          <value code="20">Guided_NoGPS</value>
-          <value code="21">Smart_RTL</value>
-          <value code="27">Auto RTL</value>
-        </values>
-      </param>
-      <param humanName="AHRS/EKF Origin Latitude" name="AHRS_ORIG_LAT" documentation="AHRS/EKF origin will be set to this latitude if not already set" user="Standard">
-        <field name="Range">-180 180</field>
-      </param>
-      <param humanName="AHRS/EKF Origin Longitude" name="AHRS_ORIG_LON" documentation="AHRS/EKF origin will be set to this longitude if not already set" user="Standard">
-        <field name="Range">-180 180</field>
-      </param>
-      <param humanName="AHRS/EKF Origin Altitude" name="AHRS_ORIG_ALT" documentation="AHRS/EKF origin will be set to this altitude (in meters above sea level) if not already set" user="Standard">
-        <field name="Range">0 10000</field>
-      </param>
-      <param humanName="Plane Follow lost target mode" name="FOLLP_FAIL_MODE" documentation="Mode to switch to if the target is lost (no signal or &gt; FOLL_DIST_MAX)." user="Standard">
-</param>
       <param humanName="Plane Follow exit mode" name="FOLLP_EXIT_MODE" documentation="Mode to switch to when follow mode is exited normally" user="Standard">
-</param>
+        <values>
+          <value code="0">Manual</value>
+          <value code="1">CIRCLE</value>
+          <value code="2">STABILIZE</value>
+          <value code="3">TRAINING</value>
+          <value code="4">ACRO</value>
+          <value code="5">FBWA</value>
+          <value code="6">FBWB</value>
+          <value code="7">CRUISE</value>
+          <value code="8">AUTOTUNE</value>
+          <value code="10">Auto</value>
+          <value code="11">RTL</value>
+          <value code="12">Loiter</value>
+          <value code="13">TAKEOFF</value>
+          <value code="17">QSTABILIZE</value>
+          <value code="18">QHOVER</value>
+          <value code="19">QLOITER</value>
+          <value code="20">QLAND</value>
+          <value code="21">QRTL</value>
+          <value code="22">QAUTOTUNE</value>
+          <value code="23">QACRO</value>
+          <value code="24">THERMAL</value>
+          <value code="25">Loiter to QLand</value>
+          <value code="26">AUTOLAND</value>
+          <value code="27">Glide</value>
+        </values>
+      </param>
       <param humanName="Plane Follow Scripting ActivationFunction" name="FOLLP_ACT_FN" documentation="Setting an RC channel's _OPTION to this value will use it for Plane Follow enable/disable">
         <field name="Range">300 307</field>
       </param>
@@ -535,6 +592,423 @@
       <param humanName="Plane Follow turn heading feed-forward" name="FOLLP_HDG_FF" documentation="scales how far ahead of the target's heading the commanded heading is placed while the target is banked. 1 is the heading error GUIDED_P needs to hold the target's bank, 0 disables">
         <field name="Range">0 2</field>
       </param>
+      <param humanName="parameter reversion enable" name="PREV_ENABLE" documentation="Enable parameter reversion system" user="Standard">
+        <values>
+          <value code="0">Disabled</value>
+          <value code="1">Enabled</value>
+        </values>
+      </param>
+      <param humanName="param reversion RC function" name="PREV_RC_FUNC" documentation="RCn_OPTION number to used to trigger parameter reversion" user="Standard">
+</param>
+      <param humanName="Camera1 Thermal Palette" name="CAM1_THERM_PAL" documentation="thermal image colour palette" user="Standard">
+        <values>
+          <value code="-1">Leave Unchanged</value>
+          <value code="0">WhiteHot</value>
+          <value code="2">Sepia</value>
+          <value code="3">IronBow</value>
+          <value code="4">Rainbow</value>
+          <value code="5">Night</value>
+          <value code="6">Aurora</value>
+          <value code="7">RedHot</value>
+          <value code="8">Jungle</value>
+          <value code="9">Medical</value>
+          <value code="10">BlackHot</value>
+          <value code="11">GloryHot</value>
+        </values>
+      </param>
+      <param humanName="Camera1 Thermal Gain" name="CAM1_THERM_GAIN" documentation="thermal image temperature range" user="Standard">
+        <values>
+          <value code="-1">Leave Unchanged</value>
+          <value code="0">LowGain (50C to 550C)</value>
+          <value code="1">HighGain (-20C to 150C)</value>
+        </values>
+      </param>
+      <param humanName="Camera1 Thermal Raw Data" name="CAM1_THERM_RAW" documentation="save images with raw temperatures" user="Standard">
+        <values>
+          <value code="-1">Leave Unchanged</value>
+          <value code="0">Disabled (30fps)</value>
+          <value code="1">Enabled (25 fps)</value>
+        </values>
+        <field name="Units">m</field>
+        <field name="UnitText">meters</field>
+      </param>
+      <param humanName="Slung Payload enable" name="SLUP_ENABLE" documentation="Slung Payload enable" user="Standard">
+        <values>
+          <value code="0">Disabled</value>
+          <value code="1">Enabled</value>
+        </values>
+      </param>
+      <param humanName="Slung Payload Velocity P gain" name="SLUP_VEL_P" documentation="Slung Payload Velocity P gain, higher values will result in faster movements in sync with payload" user="Standard">
+        <field name="Range">0 0.8</field>
+      </param>
+      <param humanName="Slung Payload horizontal distance max" name="SLUP_DIST_MAX" documentation="Oscillation is suppressed when vehicle and payload are no more than this distance horizontally.  Set to 0 to always suppress" user="Standard">
+        <field name="Range">0 30</field>
+      </param>
+      <param humanName="Slung Payload mavlink system id" name="SLUP_SYSID" documentation="Slung Payload mavlink system id.  0 to use any/all system ids" user="Standard">
+        <field name="Range">0 255</field>
+      </param>
+      <param humanName="Slung Payload return to WP position P gain" name="SLUP_WP_POS_P" documentation="WP position P gain. higher values will result in vehicle moving more quickly back to the original waypoint" user="Standard">
+        <field name="Range">0 1</field>
+      </param>
+      <param humanName="Slung Payload resting offset estimate filter time constant" name="SLUP_RESTOFS_TC" documentation="payload's position estimator's time constant used to compensate for GPS errors and wind.  Higher values result in smoother estimate but slower response" user="Standard">
+        <field name="Range">1 20</field>
+      </param>
+      <param humanName="Slung Payload debug output" name="SLUP_DEBUG" documentation="Slung payload debug output, set to 1 to enable debug" user="Standard">
+        <values>
+          <value code="0">Disabled</value>
+          <value code="1">Enabled</value>
+        </values>
+      </param>
+      <param humanName="Param Lockdown enable" name="PARAM_LOCK_ENAB" documentation="Param Lockdown enable" user="Standard">
+        <values>
+          <value code="0">Disabled</value>
+          <value code="1">Enabled</value>
+        </values>
+      </param>
+      <param humanName="WinchControl Rate Up" name="WINCH_RATE_UP" documentation="Maximum rate when retracting line" user="Standard">
+        <field name="Range">0.1 5.0</field>
+      </param>
+      <param humanName="WinchControl Rate Down" name="WINCH_RATE_DN" documentation="Maximum rate when releasing line" user="Standard">
+        <field name="Range">0.1 5.0</field>
+      </param>
+      <param humanName="Winch Rate Control RC function" name="WINCH_RC_FUNC" documentation="RCn_OPTION number to use to control winch rate" user="Standard">
+        <values>
+          <value code="300">Scripting1</value>
+          <value code="301">Scripting2</value>
+          <value code="302">Scripting3</value>
+          <value code="303">Scripting4</value>
+          <value code="304">Scripting5</value>
+          <value code="305">Scripting6</value>
+          <value code="306">Scripting7</value>
+          <value code="307">Scripting8</value>
+        </values>
+      </param>
+      <param humanName="CoG adjustment ratio" name="CGA_RATIO" documentation="The ratio between the front and back motor outputs during steady-state hover. Positive when the CoG is in front of the motors midpoint (front motors work harder)." user="Advanced">
+        <field name="Range">0.5 2</field>
+      </param>
+      <param humanName="Follow Target Send Enable" name="FOLT_ENABLE" documentation="Follow Target Send Enable" user="Standard">
+        <values>
+          <value code="0">Disabled</value>
+          <value code="1">Enabled</value>
+        </values>
+      </param>
+      <param humanName="Follow Target Send MAVLink Channel" name="FOLT_MAV_CHAN" documentation="MAVLink channel to which FOLLOW_TARGET should be sent" user="Standard">
+        <field name="Range">0 10</field>
+      </param>
+      <param humanName="Force enable High Latency mode" name="RCK_FORCEHL" documentation="Automatically enables High Latency mode if not already enabled" user="Standard">
+        <values>
+          <value code="0">Disabled</value>
+          <value code="1">Enabled</value>
+          <value code="2">Enabled on telemetry loss</value>
+        </values>
+      </param>
+      <param humanName="Update rate" name="RCK_PERIOD" documentation="When in High Latency mode, send Rockblock updates every N seconds" user="Standard">
+        <field name="Range">0 600</field>
+        <field name="Units">s</field>
+        <field name="UnitText">seconds</field>
+      </param>
+      <param humanName="Display Rockblock debugging text" name="RCK_DEBUG" documentation="Sends Rockblock debug text to GCS via statustexts" user="Standard">
+        <values>
+          <value code="0">Disabled</value>
+          <value code="1">Enabled</value>
+        </values>
+      </param>
+      <param humanName="Enable Message transmission" name="RCK_ENABLE" documentation="Enables the Rockblock sending and recieving" user="Standard">
+        <values>
+          <value code="0">Disabled</value>
+          <value code="1">Enabled</value>
+        </values>
+      </param>
+      <param humanName="GCS timeout to start sendin Rockblock messages" name="RCK_TIMEOUT" documentation="If RCK_FORCEHL=2, this is the number of seconds of GCS timeout until High Latency mode is auto-enabled" user="Standard">
+        <field name="Range">0 600</field>
+        <field name="Units">s</field>
+        <field name="UnitText">seconds</field>
+      </param>
+      <param humanName="Precland altitude cutoff" name="PLND_ALT_CUTOFF" documentation="The altitude (rangefinder distance) below which we stop using the precision landing sensor and continue landing" user="Standard">
+        <field name="Range">0 20</field>
+        <field name="Units">m</field>
+        <field name="UnitText">meters</field>
+      </param>
+      <param humanName="Precland distance cutoff" name="DIST_CUTOFF" documentation="The distance from target beyond which the target is ignored" user="Standard">
+        <field name="Range">0 100</field>
+        <field name="Units">m</field>
+        <field name="UnitText">meters</field>
+      </param>
+      <param humanName="AHRS/EKF Origin Latitude" name="AHRS_ORIG_LAT" documentation="AHRS/EKF origin will be set to this latitude if not already set" user="Standard">
+        <field name="Range">-180 180</field>
+      </param>
+      <param humanName="AHRS/EKF Origin Longitude" name="AHRS_ORIG_LON" documentation="AHRS/EKF origin will be set to this longitude if not already set" user="Standard">
+        <field name="Range">-180 180</field>
+      </param>
+      <param humanName="AHRS/EKF Origin Altitude" name="AHRS_ORIG_ALT" documentation="AHRS/EKF origin will be set to this altitude (in meters above sea level) if not already set" user="Standard">
+        <field name="Range">0 10000</field>
+      </param>
+      <param humanName="DAA Activation" name="DAA_ACT_FN" documentation="Disable the DAA capability or turn it off (defaults to on)">
+        <field name="Range">300 308</field>
+      </param>
+      <param humanName="fence margin" name="DAA_MARGIN_FENCE" documentation="Avoidance margin (m) kept clear of fences. 0 (default) uses the achievable turn radius (from AIRSPEED_CRUISE/ROLL_LIMIT_DEG) with a safety factor, falling back to WP_LOITER_RAD only if no cruise speed is configured yet.">
+        <field name="Units">m</field>
+        <field name="UnitText">meters</field>
+      </param>
+      <param humanName="avoidance probe distance" name="DAA_LKAHD_M" documentation="How far along each candidate heading the bendy ruler probes for a clear path; the second leg probes a further 2x. Not the detection range (DAA_DETECT_M) nor the commanded target distance (DAA_PLAN_M). Keep it at least 3x the turn radius." user="Standard">
+        <field name="Units">m</field>
+        <field name="UnitText">meters</field>
+        <field name="Range">50 2000</field>
+      </param>
+      <param humanName="rate to process avoidance" name="DAA_UPDATE_RATE" documentation="Avoidance processing rate">
+        <field name="Units">Hz</field>
+        <field name="UnitText">hertz</field>
+      </param>
+      <param humanName="Margin for crewed aircraft" name="DAA_MARGIN_CA" documentation="Avoidance margin for crewed aircraft (fixed wing, helicopter, eVTOL) over and above the Well Clear margin AVD_WCLR_XY">
+        <field name="Units">m</field>
+        <field name="UnitText">meters</field>
+      </param>
+      <param humanName="Margin for UAVs/Drones" name="DAA_MARGIN_UAV" documentation="Avoidance radius for UAV/drone (MAVLink sourced)">
+        <field name="Units">m</field>
+        <field name="UnitText">meters</field>
+      </param>
+      <param humanName="Margin for AIS (ships)" name="DAA_MARGIN_AIS" documentation="Avoidance radius for AIS (MAVLink sourced)">
+        <field name="Units">m</field>
+        <field name="UnitText">meters</field>
+      </param>
+      <param humanName="Margin for proximity" name="DAA_MARGIN_PRX" documentation="Avoidance radius for obstacles detected by proximity sensors. Typically pretty close">
+        <field name="Units">m</field>
+        <field name="UnitText">meters</field>
+      </param>
+      <param humanName="DAA margin ratio for BendyRuler to change bearing significantly" name="DAA_BR_RATIO" documentation="DAA BendyRuler will avoid changing bearing unless ratio of previous margin from obstacle (or fence) to present calculated margin is at least this much." user="Standard">
+        <field name="Range">1.1 2</field>
+        <field name="Increment">0.1</field>
+      </param>
+      <param humanName="BendyRuler's bearing change resistance threshold angle" name="DAA_BR_ANGLE" documentation="DAA BendyRuler will resist changing current bearing if the change in bearing is over this angle" user="Standard">
+        <field name="Range">20 180</field>
+        <field name="Increment">5</field>
+      </param>
+      <param humanName="The altitude to loiter to when avoiding a crewed aircraft" name="DAA_AVD_ALT" documentation="DAA will loiter and descent to this altitude if a crewed aircraft is detected within DAA_MARGIN_CA of the vehicle. Ignored if zero (0)." user="Standard">
+        <field name="Range">20 5000</field>
+        <field name="Increment">5</field>
+      </param>
+      <param humanName="The frame of the DAA_AVD_ALT" name="DAA_AVD_ALT_TP" documentation="DAA will loiter and descent to DAA_AVD_ALT in this frame." user="Standard">
+        <values>
+          <value code="0">Absolute</value>
+          <value code="1">Above Home</value>
+          <value code="2">Above Origin</value>
+          <value code="3">Above Terrain</value>
+        </values>
+      </param>
+      <param humanName="Alert for DAA Avoidance" name="DAA_AVD_ALERT" documentation="Alert or not Alert" user="Standard">
+        <values>
+          <value code="0">None</value>
+          <value code="1">Alert</value>
+        </values>
+      </param>
+      <param humanName="Action for DAA Avoidance" name="DAA_AVD_ACTION" documentation="Action for DAA Avoidance" user="Standard">
+        <values>
+          <value code="0">None</value>
+          <value code="1">Avoid</value>
+        </values>
+      </param>
+      <param humanName="Altitude fence avoidance margin" name="DAA_MARGIN_ALT" documentation="Proactive buffer (in metres) inside the safe altitude-fence limits at which DAA starts clamping the commanded altitude. The plane levels off this far inside the safe limit. If both altitude fences are enabled and their DAA buffers overlap, the target is clamped to the midpoint of the core safe band with a reduced buffer. Avoidance kicks in for FENCE_ALT_MAX (FENCE_TYPE bit 0) and/or FENCE_ALT_MIN (FENCE_TYPE bit 3) when enabled." user="Standard">
+        <field name="Units">m</field>
+        <field name="UnitText">meters</field>
+        <field name="Range">0 200</field>
+        <field name="Increment">1</field>
+      </param>
+      <param humanName="Altitude fence avoidance hysteresis" name="DAA_ALT_HYST_M" documentation="Hysteresis band (in metres) for altitude-fence avoidance. Once engaged, avoidance stays engaged until the altitude is this far back inside the safe band, preventing chatter as the plane levels off. Also sets how far before the level-off altitude the notice is announced." user="Standard">
+        <field name="Units">m</field>
+        <field name="UnitText">meters</field>
+        <field name="Range">0 100</field>
+        <field name="Increment">1</field>
+      </param>
+      <param humanName="Altitude fence alert cooldown" name="DAA_ALT_COOL_S" documentation="Minimum time (in seconds) between altitude-fence &quot;levelling off&quot; notices, so brief re-engagements do not re-spam the GCS. Does not affect the avoidance itself." user="Standard">
+        <field name="Units">s</field>
+        <field name="UnitText">seconds</field>
+        <field name="Range">0 120</field>
+        <field name="Increment">1</field>
+      </param>
+      <param humanName="Avoidance heading search increment" name="DAA_HEADING_INC" documentation="Angular step (in degrees) used when searching candidate headings around the target bearing for a collision-free path. Smaller values search more finely but cost more CPU per avoidance update." user="Advanced">
+        <field name="Units">deg</field>
+        <field name="UnitText">degrees</field>
+        <field name="Range">0.5 45</field>
+        <field name="Increment">0.5</field>
+      </param>
+      <param humanName="Minimum wind speed for wind-aware avoidance" name="DAA_WIND_MIN" documentation="Minimum wind speed (in m/s) above which DAA_WIND_MARG widens the fence avoidance margin. Below this threshold the margin is not widened. This threshold does not disable wind modelling in the candidate path." user="Advanced">
+        <field name="Units">m/s</field>
+        <field name="UnitText">meters per second</field>
+        <field name="Range">0 50</field>
+        <field name="Increment">0.5</field>
+      </param>
+      <param humanName="Wind-scaled fence margin" name="DAA_WIND_MARG" documentation="Extra fence avoidance margin added per m/s of wind above DAA_WIND_MIN, in metres per m/s. This widens the commanded standoff from fences in wind so the controller has buffer to absorb cross-track drift and is less likely to be blown across the boundary. 0 disables wind scaling. The extra margin is DAA_WIND_MARG * max(0, wind_speed - DAA_WIND_MIN)." user="Advanced">
+        <field name="Units">s</field>
+        <field name="UnitText">seconds</field>
+        <field name="Range">0 20</field>
+        <field name="Increment">0.5</field>
+      </param>
+      <param humanName="Avoidance heading slew rate" name="DAA_SLEW_DPS" documentation="Maximum rate the commanded avoidance heading is allowed to change, in degrees per second. Rate-limiting the avoidance heading smooths the oscillation a per-cycle bendy ruler produces against moving obstacles and near fences. Bypassed when the estimated time-to-conflict is below DAA_SLEW_URG so an urgent manoeuvre keeps full authority. 0 disables the slew limit." user="Advanced">
+        <field name="Units">deg/s</field>
+        <field name="UnitText">degrees per second</field>
+        <field name="Range">0 90</field>
+        <field name="Increment">1</field>
+      </param>
+      <param humanName="Avoidance slew urgency time" name="DAA_SLEW_URG" documentation="If the estimated time-to-conflict with a moving obstacle is below this, the DAA_SLEW_DPS heading slew limit is bypassed so the aircraft can turn at full authority. 0 always applies the slew limit." user="Advanced">
+        <field name="Units">s</field>
+        <field name="UnitText">seconds</field>
+        <field name="Range">0 20</field>
+        <field name="Increment">0.5</field>
+      </param>
+      <param humanName="Avoidance side hold time" name="DAA_SIDE_HOLD" documentation="Once a left/right avoidance side is committed for an obstacle, the opposite side must be preferred by the bendy ruler for at least this long before the aircraft is allowed to switch sides. This stops the left/right flip-flop when avoiding a moving obstacle. 0 disables side commitment." user="Advanced">
+        <field name="Units">s</field>
+        <field name="UnitText">seconds</field>
+        <field name="Range">0 10</field>
+        <field name="Increment">0.5</field>
+      </param>
+      <param humanName="Avoidance minimum closing speed" name="DAA_CPA_MIN" documentation="Minimum closing speed for a moving obstacle to be treated as a conflict. CPA (Closest Point of Approach) is the predicted minimum separation between the vehicle and a moving obstacle on their current tracks. A moving obstacle whose CPA stays beyond the well-clear distance and which is opening range faster than this is not avoided (it is leaving). 0 removes the minimum closing speed; an opening contact whose CPA remains beyond well clear is still ignored." user="Advanced">
+        <field name="Units">m/s</field>
+        <field name="UnitText">meters per second</field>
+        <field name="Range">0 20</field>
+        <field name="Increment">0.5</field>
+      </param>
+      <param humanName="Trapped-failsafe action" name="DAA_TRAP_ACT" documentation="What to do when the vehicle has been compromised continuously for DAA_TRAP_S - a fence breach, or a crewed aircraft inside the AVD_NMAC_XY/Z near-miss volume. A hung avoidance - running but making no progress toward the navigation target for DAA_HUNG_ALRT_S - is also a compromise, and unlike the fence branch it is never stood down. (Detecting that the bendy ruler is boxed in - no clear heading at all - is a different condition and is not implemented yet.) 0 disables the trapped-failsafe entirely (avoidance just keeps trying). For a VTOL, QLOITER stops forward flight and hovers (zero turn radius) - the safest way out of a tight space. If the aircraft has no VTOL (Q_ENABLE=0) the VTOL options fall back to RTL. Trapped by a fixed obstacle (fence) is sticky (held until the pilot changes mode); trapped by a moving obstacle (a crewed aircraft) recovers to the previous mode after DAA_TRAP_CLR_S. NOTE: the fence branch of the trap stands down when the core fence library will refuse a scripted mode change - i.e. FENCE_ACTION is non-zero AND FENCE_OPTIONS bit0 (DISABLE_MODE_CHANGE) is set - because in that case the core already handles the breach and the trap's mode change would only be denied. The aircraft near-miss branch (AVD_NMAC_XY/Z) is unaffected." user="Standard">
+        <values>
+          <value code="0">Disabled</value>
+          <value code="1">RTL</value>
+          <value code="2">QRTL</value>
+          <value code="3">QLOITER</value>
+          <value code="4">QLAND</value>
+        </values>
+      </param>
+      <param humanName="Trapped-failsafe trigger time" name="DAA_TRAP_S" documentation="The vehicle must be compromised continuously for this long before the DAA_TRAP_ACT failsafe fires - a fence breach, or a crewed aircraft inside the AVD_NMAC_XY/Z near-miss volume. Prevents transient clutter from triggering it." user="Standard">
+        <field name="Units">s</field>
+        <field name="UnitText">seconds</field>
+        <field name="Range">0 30</field>
+        <field name="Increment">0.5</field>
+      </param>
+      <param humanName="Trapped-failsafe recover time" name="DAA_TRAP_CLR_S" documentation="For a trap caused by a MOVING obstacle (a crewed aircraft), resume the previous mode this long after the failsafe fired, on the assumption the obstacle has passed (if it has not, forward flight simply re-triggers the failsafe). A trap caused by a fixed obstacle (fence) is not auto-recovered - it is held until the pilot changes mode." user="Standard">
+        <field name="Units">s</field>
+        <field name="UnitText">seconds</field>
+        <field name="Range">1 60</field>
+        <field name="Increment">1</field>
+      </param>
+      <param humanName="Trapped-failsafe escalation action" name="DAA_TRAP_ESC_ACT" documentation="Action to take when the DAA_TRAP_ACT action would leave the aircraft in the mode it is ALREADY in (e.g. DAA_TRAP_ACT=RTL and the aircraft is already in RTL) - commanding the same mode again would do nothing, so escalate to this instead. Typically the aircraft is trapped mid-RTL and this stops it: QRTL (VTOL return, zero turn radius) or QLOITER (stop &amp; hover) or QLAND. VTOL actions fall back to RTL if there is no VTOL. Set equal to DAA_TRAP_ACT to disable escalation." user="Standard">
+        <values>
+          <value code="1">RTL</value>
+          <value code="2">QRTL</value>
+          <value code="3">QLOITER</value>
+          <value code="4">QLAND</value>
+        </values>
+      </param>
+      <param humanName="Traffic-feed staleness warning threshold" name="DAA_STALE_S" documentation="When avoiding a network-sourced moving obstacle (ADS-B drone/aircraft) whose position has not been updated for longer than this, a &quot;traffic stale&quot; warning is sent to the GCS - the DAA is acting on lagged data, e.g. from an intermittent telemetry/ADS-B link. A &quot;lost&quot; warning is sent if such an obstacle then disappears (pruned). Fences are on-board and never go stale. Set to 0 to disable the warnings." user="Standard">
+        <field name="Units">s</field>
+        <field name="UnitText">seconds</field>
+        <field name="Range">0 30</field>
+      </param>
+      <param humanName="Vertical margin for crewed aircraft" name="DAA_MARGIN_CA_Z" documentation="Vertical avoidance margin for crewed aircraft, over and above the Well Clear vertical separation AVD_WCLR_Z. An aircraft is detected (and the loiter-to-altitude triggered) only while the altitude difference between it and the vehicle is less than AVD_WCLR_Z + this margin. This is the vertical mirror of the horizontal DAA_MARGIN_CA." user="Standard">
+        <field name="Units">m</field>
+        <field name="UnitText">meters</field>
+        <field name="Range">0 200</field>
+      </param>
+      <param humanName="Aircraft loiter release delay" name="DAA_LTR_COOL_S" documentation="Time the aircraft loiter-to-altitude is held after the aircraft was last detected, before releasing back to the mission. Acts as hysteresis so a briefly-dropped or laggy ADS-B feed cannot thrash the vehicle between GUIDED (loiter) and AUTO (mission). Set to 0 to release as soon as the aircraft is no longer detected." user="Standard">
+        <field name="Units">s</field>
+        <field name="UnitText">seconds</field>
+        <field name="Range">0 60</field>
+      </param>
+      <param humanName="Hung-avoidance alert time" name="DAA_HUNG_ALRT_S" documentation="Avoidance is &quot;hung&quot; when it has run this long without the vehicle getting closer to its navigation target, e.g. a waypoint inside an exclusion-fence standoff that can never be reached while avoiding. Raises a GCS alert, then counts as a compromise for DAA_TRAP_ACT after the DAA_TRAP_S dwell, so with DAA_TRAP_ACT=0 it is alert-only. Never stood down by FENCE_ACTION/FENCE_OPTIONS. Released when the mission moves on or the pilot changes mode. 0 disables. Detects lack of PROGRESS, not being boxed in." user="Standard">
+        <field name="Units">s</field>
+        <field name="UnitText">seconds</field>
+        <field name="Range">0 300</field>
+        <field name="Increment">5</field>
+      </param>
+      <param humanName="Obstacle detection horizon" name="DAA_DETECT_M" documentation="Range within which obstacles are detected and announced. Shortening it costs detection of fences and drones. Crewed traffic is unaffected (AVD_WCLR_XY + DAA_MARGIN_CA). Also sets the altitude-fence anticipation horizon." user="Standard">
+        <field name="Units">m</field>
+        <field name="UnitText">meters</field>
+        <field name="Range">100 5000</field>
+      </param>
+      <param humanName="Commanded avoidance target distance" name="DAA_PLAN_M" documentation="Minimum distance along the chosen bearing at which the commanded avoidance target is placed. It replaces next_WP_loc, which the mission also uses to decide it has reached or passed the waypoint, so shortening it makes the mission skip waypoints and costs fence clearance. Raise before lowering - see planedaa.md." user="Standard">
+        <field name="Units">m</field>
+        <field name="UnitText">meters</field>
+        <field name="Range">100 2000</field>
+      </param>
+      <param humanName="Crewed-aircraft modified-tau conflict threshold" name="DAA_TAU_S" documentation="A crewed aircraft (not a drone/UAV) is treated as a conflict when its MEASURED range is predicted to cross the AVD_WCLR_XY keep-out radius within this many seconds, using RTCA DO-365C style modified-tau (time to keep-out, not time to zero range). Unlike the drone/general moving-obstacle conflict test, this uses the aircraft's actual measured closing trend rather than its instantaneous velocity, so a contact that is genuinely loitering nearby - whose instantaneous heading sweeps toward you for part of every circle without it ever really closing - is not mistaken for an inbound conflict. An aircraft already inside AVD_WCLR_XY is always a conflict regardless of this setting." user="Advanced">
+        <field name="Units">s</field>
+        <field name="UnitText">seconds</field>
+        <field name="Range">5 120</field>
+        <field name="Increment">1</field>
+      </param>
+      <param humanName="Drone/UAV near-miss horizontal distance" name="DAA_NMAC_UAV_XY" documentation="A drone/UAV (UNCREWED_AIRCRAFT, not a crewed aircraft) closer than this horizontally is a genuine near-miss and, together with DAA_NMAC_UAV_Z, is treated as a compromise by the trapped-failsafe (DAA_TRAP_ACT) the same way a crewed-aircraft near-miss is - regardless of whether ordinary avoidance or the aircraft loiter currently has control of the vehicle. This is the hard danger line, not the normal drone avoidance standoff (AVD_UAV_XY/DAA_MARGIN_UAV) that ordinary avoidance tries to stay outside of - it should be smaller than both." user="Advanced">
+        <field name="Units">m</field>
+        <field name="UnitText">meters</field>
+        <field name="Range">5 100</field>
+        <field name="Increment">1</field>
+      </param>
+      <param humanName="Drone/UAV near-miss vertical distance" name="DAA_NMAC_UAV_Z" documentation="The vertical companion to DAA_NMAC_UAV_XY." user="Advanced">
+        <field name="Units">m</field>
+        <field name="UnitText">meters</field>
+        <field name="Range">2 50</field>
+        <field name="Increment">1</field>
+      </param>
+      <param humanName="Aircraft loiter turn-away quadrant" name="DAA_LTR_SIDE" documentation="The aircraft loiter-to-altitude (DAA_AVD_ALT) normally always loiters right. If the crewed aircraft that triggered it lies within this many degrees to the right of straight ahead (0 = dead ahead), loiter LEFT instead, so the turn banks away from the aircraft's side rather than across its nose. 0 disables this and always loiters right." user="Advanced">
+        <field name="Units">deg</field>
+        <field name="UnitText">degrees</field>
+        <field name="Range">0 180</field>
+        <field name="Increment">5</field>
+      </param>
+      <param humanName="Rover Quicktune enable" name="RTUN_ENABLE" documentation="Enable quicktune system" user="Standard">
+        <values>
+          <value code="0">Disabled</value>
+          <value code="1">Enabled</value>
+        </values>
+      </param>
+      <param humanName="Rover Quicktune axes" name="RTUN_AXES" documentation="axes to tune" user="Standard">
+        <bitmask>
+          <bit code="0">Steering</bit>
+          <bit code="1">Speed</bit>
+        </bitmask>
+        <field name="Bitmask">0:Steering,1:Speed</field>
+      </param>
+      <param humanName="Rover Quicktune Steering Rate FeedForward ratio" name="RTUN_STR_FFRATIO" documentation="Ratio between measured response and FF gain. Raise this to get a higher FF gain" user="Standard">
+        <field name="Range">0 1.0</field>
+      </param>
+      <param humanName="Rover Quicktune Steering FF to P ratio" name="RTUN_STR_P_RATIO" documentation="Ratio between steering FF and P gains. Raise this to get a higher P gain, 0 to leave P unchanged" user="Standard">
+        <field name="Range">0 2.0</field>
+      </param>
+      <param humanName="Rover Quicktune Steering FF to I ratio" name="RTUN_STR_I_RATIO" documentation="Ratio between steering FF and I gains. Raise this to get a higher I gain, 0 to leave I unchanged" user="Standard">
+        <field name="Range">0 2.0</field>
+      </param>
+      <param humanName="Rover Quicktune Speed FeedForward (equivalent) ratio" name="RTUN_SPD_FFRATIO" documentation="Ratio between measured response and CRUISE_THROTTLE value. Raise this to get a higher CRUISE_THROTTLE value" user="Standard">
+        <field name="Range">0 1.0</field>
+      </param>
+      <param humanName="Rover Quicktune Speed FF to P ratio" name="RTUN_SPD_P_RATIO" documentation="Ratio between speed FF and P gain. Raise this to get a higher P gain, 0 to leave P unchanged" user="Standard">
+        <field name="Range">0 2.0</field>
+      </param>
+      <param humanName="Rover Quicktune Speed FF to I ratio" name="RTUN_SPD_I_RATIO" documentation="Ratio between speed FF and I gain. Raise this to get a higher I gain, 0 to leave I unchanged" user="Standard">
+        <field name="Range">0 2.0</field>
+      </param>
+      <param humanName="Rover Quicktune auto filter enable" name="RTUN_AUTO_FILTER" documentation="When enabled the PID filter settings are automatically set based on INS_GYRO_FILTER" user="Standard">
+        <values>
+          <value code="0">Disabled</value>
+          <value code="1">Enabled</value>
+        </values>
+      </param>
+      <param humanName="Rover Quicktune auto save" name="RTUN_AUTO_SAVE" documentation="Number of seconds after completion of tune to auto-save. This is useful when using a 2 position switch for quicktune" user="Standard">
+        <field name="Units">s</field>
+        <field name="UnitText">seconds</field>
+      </param>
+      <param humanName="Rover Quicktune RC function" name="RTUN_RC_FUNC" documentation="RCn_OPTION number to use to control tuning stop/start/save" user="Standard">
+        <values>
+          <value code="300">Scripting1</value>
+          <value code="301">Scripting2</value>
+          <value code="302">Scripting3</value>
+          <value code="303">Scripting4</value>
+          <value code="304">Scripting5</value>
+          <value code="305">Scripting6</value>
+          <value code="306">Scripting7</value>
+          <value code="307">Scripting8</value>
+        </values>
+      </param>
+      <param humanName="Rover Quicktune minimum speed for tuning" name="RTUN_SPEED_MIN" documentation="The mimimum speed in m/s required for tuning to start" user="Standard">
+        <field name="Units">m/s</field>
+        <field name="UnitText">meters per second</field>
+        <field name="Range">0.1 0.5</field>
+      </param>
       <param humanName="Ship landing enable" name="SHIP_ENABLE" documentation="Enable ship landing system" user="Standard">
         <values>
           <value code="0">Disabled</value>
@@ -551,6 +1025,32 @@
           <value code="0">Disabled</value>
           <value code="1">Trigger</value>
         </values>
+      </param>
+      <param humanName="enable web server" name="WEB_ENABLE" documentation="enable web server" user="Standard">
+        <values>
+          <value code="0">Disabled</value>
+          <value code="1">Enabled</value>
+        </values>
+      </param>
+      <param humanName="web server TCP port" name="WEB_BIND_PORT" documentation="web server TCP port" user="Standard">
+        <field name="Range">1 65535</field>
+      </param>
+      <param humanName="web server debugging" name="WEB_DEBUG" documentation="web server debugging" user="Advanced">
+        <values>
+          <value code="0">Disabled</value>
+          <value code="1">Enabled</value>
+        </values>
+      </param>
+      <param humanName="web server block size" name="WEB_BLOCK_SIZE" documentation="web server block size for download" user="Advanced">
+        <field name="Range">1 65535</field>
+      </param>
+      <param humanName="web server timeout" name="WEB_TIMEOUT" documentation="timeout for inactive connections" user="Advanced">
+        <field name="Units">s</field>
+        <field name="UnitText">seconds</field>
+        <field name="Range">0.1 60</field>
+      </param>
+      <param humanName="web server minimum file size for sendfile" name="WEB_SENDFILE_MIN" documentation="sendfile is an offloading mechanism for faster file download. If this is non-zero and the file is larger than this size then sendfile will be used for file download" user="Advanced">
+        <field name="Range">0 10000000</field>
       </param>
       <param humanName="Count of SOC estimators" name="BATT_SOC_COUNT" documentation="Number of battery SOC estimators" user="Standard">
         <field name="Range">0 4</field>
@@ -627,53 +1127,109 @@
       <param humanName="Battery estimator coefficient4" name="BATT_SOC4_C4" documentation="Battery estimator coefficient4" user="Standard">
         <field name="Range">5 100</field>
       </param>
-      <param humanName="Force enable High Latency mode" name="RCK_FORCEHL" documentation="Automatically enables High Latency mode if not already enabled" user="Standard">
-        <values>
-          <value code="0">Disabled</value>
-          <value code="1">Enabled</value>
-          <value code="2">Enabled on telemetry loss</value>
-        </values>
-      </param>
-      <param humanName="Update rate" name="RCK_PERIOD" documentation="When in High Latency mode, send Rockblock updates every N seconds" user="Standard">
-        <field name="Range">0 600</field>
-        <field name="Units">s</field>
-        <field name="UnitText">seconds</field>
-      </param>
-      <param humanName="Display Rockblock debugging text" name="RCK_DEBUG" documentation="Sends Rockblock debug text to GCS via statustexts" user="Standard">
+      <param humanName="terrain brake enable" name="TERR_BRK_ENABLE" documentation="terrain brake enable" user="Standard">
         <values>
           <value code="0">Disabled</value>
           <value code="1">Enabled</value>
         </values>
       </param>
-      <param humanName="Enable Message transmission" name="RCK_ENABLE" documentation="Enables the Rockblock sending and recieving" user="Standard">
-        <values>
-          <value code="0">Disabled</value>
-          <value code="1">Enabled</value>
-        </values>
-      </param>
-      <param humanName="GCS timeout to start sendin Rockblock messages" name="RCK_TIMEOUT" documentation="If RCK_FORCEHL=2, this is the number of seconds of GCS timeout until High Latency mode is auto-enabled" user="Standard">
-        <field name="Range">0 600</field>
-        <field name="Units">s</field>
-        <field name="UnitText">seconds</field>
-      </param>
-      <param humanName="Auto land enable" name="ALAND_ENABLE" documentation="enable Auto land script action" user="Standard">
-        <values>
-          <value code="0">Disabled</value>
-          <value code="1">Enabled</value>
-        </values>
-      </param>
-      <param humanName="Final approach waypoint alt" name="ALAND_WP_ALT" documentation="Altitude of final approach waypoint created by script" user="Standard">
+      <param humanName="terrain brake altitude" name="TERR_BRK_ALT" documentation="terrain brake altitude. The altitude above the ground below which BRAKE mode will be engaged if in LOITER mode." user="Standard">
         <field name="Range">1 100</field>
         <field name="Units">m</field>
         <field name="UnitText">meters</field>
       </param>
-      <param humanName="Final approach waypoint distance" name="ALAND_WP_DIST" documentation="Distance from landing point (HOME) to final approach waypoint created by script in the opposite direction of initial takeoff" user="Standard">
+      <param humanName="terrain brake home distance" name="TERR_BRK_HDIST" documentation="terrain brake home distance. The distance from home where the auto BRAKE will be enabled. When within this distance of home the script will not activate" user="Standard">
         <field name="Range">0 1000</field>
         <field name="Units">m</field>
         <field name="UnitText">meters</field>
       </param>
-      <param humanName="Mount POI distance max" name="POI_DIST_MAX" documentation="POI's max distance (in meters) from the vehicle" user="Standard">
+      <param humanName="terrain brake speed threshold" name="TERR_BRK_SPD" documentation="terrain brake speed threshold. Don't trigger BRAKE if both horizontal speed and descent rate are below this threshold. By setting this to a small value this can be used to allow the user to climb up to a safe altitude in LOITER mode. A value of 0.5 is recommended if you want to use LOITER to recover from an emergency terrain BRAKE mode change." user="Standard">
+        <field name="Range">0 5</field>
+        <field name="Units">m/s</field>
+        <field name="UnitText">meters per second</field>
+      </param>
+      <param humanName="Deadreckoning Enable" name="DR_ENABLE" documentation="Deadreckoning Enable" user="Standard">
+        <values>
+          <value code="0">Disabled</value>
+          <value code="1">Enabled</value>
+        </values>
+      </param>
+      <param humanName="Deadreckoning Enable Distance" name="DR_ENABLE_DIST" documentation="Distance from home (in meters) beyond which the dead reckoning will be enabled" user="Standard">
+        <field name="Units">m</field>
+        <field name="UnitText">meters</field>
+      </param>
+      <param humanName="Deadreckoning GPS speed accuracy maximum threshold" name="DR_GPS_SACC_MAX" documentation="GPS speed accuracy maximum, above which deadreckoning home will begin (default is 0.8).  Lower values trigger with good GPS quality, higher values will allow poorer GPS before triggering. Set to 0 to disable use of GPS speed accuracy" user="Standard">
+        <field name="Range">0 10</field>
+      </param>
+      <param humanName="Deadreckoning GPS satellite count min threshold" name="DR_GPS_SAT_MIN" documentation="GPS satellite count threshold below which deadreckoning home will begin (default is 6).  Higher values trigger with good GPS quality, Lower values trigger with worse GPS quality. Set to 0 to disable use of GPS satellite count" user="Standard">
+        <field name="Range">0 30</field>
+      </param>
+      <param humanName="Deadreckoning GPS check trigger seconds" name="DR_GPS_TRIGG_SEC" documentation="GPS checks must fail for this many seconds before dead reckoning will be triggered" user="Standard">
+        <field name="Units">s</field>
+        <field name="UnitText">seconds</field>
+      </param>
+      <param humanName="Deadreckoning Lean Angle" name="DR_FLY_ANGLE" documentation="lean angle (in degrees) during deadreckoning" user="Standard">
+        <field name="Units">deg</field>
+        <field name="UnitText">degrees</field>
+        <field name="Range">0 45</field>
+      </param>
+      <param humanName="Deadreckoning Altitude Min" name="DR_FLY_ALT_MIN" documentation="Copter will fly at at least this altitude (in meters) above home during deadreckoning" user="Standard">
+        <field name="Units">m</field>
+        <field name="UnitText">meters</field>
+        <field name="Range">0 1000</field>
+      </param>
+      <param humanName="Deadreckoning flight timeout" name="DR_FLY_TIMEOUT" documentation="Copter will attempt to switch to NEXT_MODE after this many seconds of deadreckoning.  If it cannot switch modes it will continue in Guided_NoGPS.  Set to 0 to disable timeout" user="Standard">
+        <field name="Units">s</field>
+        <field name="UnitText">seconds</field>
+      </param>
+      <param humanName="Deadreckoning Next Mode" name="DR_NEXT_MODE" documentation="Copter switch to this mode after GPS recovers or DR_FLY_TIMEOUT has elapsed.  Default is 6/RTL.  Set to -1 to return to mode used before deadreckoning was triggered" user="Standard">
+        <values>
+          <value code="2">AltHold</value>
+          <value code="3">Auto</value>
+          <value code="4">Guided</value>
+          <value code="5">Loiter</value>
+          <value code="6">RTL</value>
+          <value code="7">Circle</value>
+          <value code="9">Land</value>
+          <value code="16">PosHold</value>
+          <value code="17">Brake</value>
+          <value code="20">Guided_NoGPS</value>
+          <value code="21">Smart_RTL</value>
+          <value code="27">Auto RTL</value>
+        </values>
+      </param>
+      <param humanName="enable battery info support" name="BTAG_ENABLE" documentation="enable battery info support" user="Standard">
+        <values>
+          <value code="0">Disabled</value>
+          <value code="1">Enabled</value>
+        </values>
+      </param>
+      <param humanName="max battery cycles" name="BTAG_MAX_CYCLES" documentation="max battery cycles for arming" user="Standard">
         <field name="Range">0 10000</field>
+      </param>
+      <param humanName="current battery cycles" name="BTAG_CUR_CYCLES" documentation="this is the highest value for battery cycles for all connected batteries" user="Advanced">
+        <field name="Range">0 10000</field>
+      </param>
+      <param humanName="EKF Source ExternalNav Innovation Threshold" name="ESRC_EXTN_THRESH" documentation="ExternalNav may be used if innovations are below this threshold" user="Standard">
+        <field name="Range">0 1</field>
+      </param>
+      <param humanName="EKF Source ExternalNav Quality Threshold" name="ESRC_EXTN_QUAL" documentation="ExternalNav may be used if quality is above this threshold" user="Standard">
+        <field name="Range">0 100</field>
+        <field name="Units">%</field>
+        <field name="UnitText">percent</field>
+      </param>
+      <param humanName="EKF Source OpticalFlow Innovation Threshold" name="ESRC_FLOW_THRESH" documentation="OpticalFlow may be used if innovations are below this threshold" user="Standard">
+        <field name="Range">0 1</field>
+      </param>
+      <param humanName="EKF Source OpticalFlow Quality Threshold" name="ESRC_FLOW_QUAL" documentation="OpticalFlow may be used if quality is above this threshold" user="Standard">
+        <field name="Range">0 100</field>
+        <field name="Units">%</field>
+        <field name="UnitText">percent</field>
+      </param>
+      <param humanName="EKF Source Rangefinder Max" name="ESRC_RNGFND_MAX" documentation="OpticalFlow may be used if rangefinder distance is below this threshold" user="Standard">
+        <field name="Range">0 50</field>
+        <field name="Units">m</field>
+        <field name="UnitText">meters</field>
       </param>
       <param humanName="MAV_SYSID must be set" name="ARM_SYSID" documentation="Check that MAV_SYSID (or SYDID_THISMAV) has been set. 3 or less to prevent arming. -1 to disable." user="Standard">
         <values>
@@ -900,302 +1456,8 @@
         <field name="Units">m</field>
         <field name="UnitText">meters</field>
       </param>
-      <param humanName="Camera1 Thermal Palette" name="CAM1_THERM_PAL" documentation="thermal image colour palette" user="Standard">
-        <values>
-          <value code="-1">Leave Unchanged</value>
-          <value code="0">WhiteHot</value>
-          <value code="2">Sepia</value>
-          <value code="3">IronBow</value>
-          <value code="4">Rainbow</value>
-          <value code="5">Night</value>
-          <value code="6">Aurora</value>
-          <value code="7">RedHot</value>
-          <value code="8">Jungle</value>
-          <value code="9">Medical</value>
-          <value code="10">BlackHot</value>
-          <value code="11">GloryHot</value>
-        </values>
-      </param>
-      <param humanName="Camera1 Thermal Gain" name="CAM1_THERM_GAIN" documentation="thermal image temperature range" user="Standard">
-        <values>
-          <value code="-1">Leave Unchanged</value>
-          <value code="0">LowGain (50C to 550C)</value>
-          <value code="1">HighGain (-20C to 150C)</value>
-        </values>
-      </param>
-      <param humanName="Camera1 Thermal Raw Data" name="CAM1_THERM_RAW" documentation="save images with raw temperatures" user="Standard">
-        <values>
-          <value code="-1">Leave Unchanged</value>
-          <value code="0">Disabled (30fps)</value>
-          <value code="1">Enabled (25 fps)</value>
-        </values>
-        <field name="Units">m</field>
-        <field name="UnitText">meters</field>
-      </param>
-      <param humanName="Precland altitude cutoff" name="PLND_ALT_CUTOFF" documentation="The altitude (rangefinder distance) below which we stop using the precision landing sensor and continue landing" user="Standard">
-        <field name="Range">0 20</field>
-        <field name="Units">m</field>
-        <field name="UnitText">meters</field>
-      </param>
-      <param humanName="Precland distance cutoff" name="DIST_CUTOFF" documentation="The distance from target beyond which the target is ignored" user="Standard">
-        <field name="Range">0 100</field>
-        <field name="Units">m</field>
-        <field name="UnitText">meters</field>
-      </param>
-      <param humanName="CoG adjustment ratio" name="CGA_RATIO" documentation="The ratio between the front and back motor outputs during steady-state hover. Positive when the CoG is in front of the motors midpoint (front motors work harder)." user="Advanced">
-        <field name="Range">0.5 2</field>
-      </param>
-      <param humanName="Slung Payload enable" name="SLUP_ENABLE" documentation="Slung Payload enable" user="Standard">
-        <values>
-          <value code="0">Disabled</value>
-          <value code="1">Enabled</value>
-        </values>
-      </param>
-      <param humanName="Slung Payload Velocity P gain" name="SLUP_VEL_P" documentation="Slung Payload Velocity P gain, higher values will result in faster movements in sync with payload" user="Standard">
-        <field name="Range">0 0.8</field>
-      </param>
-      <param humanName="Slung Payload horizontal distance max" name="SLUP_DIST_MAX" documentation="Oscillation is suppressed when vehicle and payload are no more than this distance horizontally.  Set to 0 to always suppress" user="Standard">
-        <field name="Range">0 30</field>
-      </param>
-      <param humanName="Slung Payload mavlink system id" name="SLUP_SYSID" documentation="Slung Payload mavlink system id.  0 to use any/all system ids" user="Standard">
-        <field name="Range">0 255</field>
-      </param>
-      <param humanName="Slung Payload return to WP position P gain" name="SLUP_WP_POS_P" documentation="WP position P gain. higher values will result in vehicle moving more quickly back to the original waypoint" user="Standard">
-        <field name="Range">0 1</field>
-      </param>
-      <param humanName="Slung Payload resting offset estimate filter time constant" name="SLUP_RESTOFS_TC" documentation="payload's position estimator's time constant used to compensate for GPS errors and wind.  Higher values result in smoother estimate but slower response" user="Standard">
-        <field name="Range">1 20</field>
-      </param>
-      <param humanName="Slung Payload debug output" name="SLUP_DEBUG" documentation="Slung payload debug output, set to 1 to enable debug" user="Standard">
-        <values>
-          <value code="0">Disabled</value>
-          <value code="1">Enabled</value>
-        </values>
-      </param>
-      <param humanName="Activation Function for Terrain Avoidance" name="TA_ACT_FN" documentation="Setting an RC channel's _OPTION to this value will use it for Terrain Avoidance enable/disable">
-        <field name="Range">300 307</field>
-      </param>
-      <param humanName="down distance minimum for Pitching" name="TA_PTCH_DWN_MIN" documentation="If the downward distance is less than this value then start Pitching up to gain altitude.">
-        <field name="Units">m</field>
-        <field name="UnitText">meters</field>
-      </param>
-      <param humanName="forward distance minimum for Pitching" name="TA_PTCH_FWD_MIN" documentation="If the farwardward distance is less than this value then start Pitching up to gain altitude.">
-        <field name="Units">m</field>
-        <field name="UnitText">meters</field>
-      </param>
-      <param humanName="Downward distance minimum Quading" name="TA_QUAD_DWN_MIN" documentation="If the downward distance is less than this value then start Quading up to gain altitude.">
-        <field name="Units">m</field>
-        <field name="UnitText">meters</field>
-      </param>
-      <param humanName="minimum forward distance for Quading" name="TA_QUAD_FWD_MIN" documentation="If the farwardward distance is less than this value then start Quading up to gain altitude.">
-        <field name="Units">m</field>
-        <field name="UnitText">meters</field>
-      </param>
-      <param humanName="minimum ground speed for Pitching" name="TA_PTCH_GSP_MIN" documentation="Minimum Groundspeed (not airspeed) to be flying for Pitching to be used.">
-        <field name="Units">m/s</field>
-        <field name="UnitText">meters per second</field>
-      </param>
-      <param humanName="timeout Pitching" name="TA_PTCH_TIMEOUT" documentation="Minimum down or forward distance must be triggered for more than this many seconds to start Pitching">
-        <field name="Units">s</field>
-        <field name="UnitText">seconds</field>
-      </param>
-      <param humanName="safe distance around home" name="TA_HOME_DIST" documentation="Terrain avoidance will not be applied if the vehicle is less than this distance from home">
-        <field name="Units">m</field>
-        <field name="UnitText">meters</field>
-      </param>
-      <param humanName="ceiling for pitching/quading" name="TA_ALT_MAX" documentation="This is a limit on how high the terrain avoidane will take the vehicle. It acts a failsafe to prevent vertical flyaways.">
-        <field name="Range">20 1000</field>
-        <field name="Units">m</field>
-        <field name="UnitText">meters</field>
-      </param>
-      <param humanName="Maximum Groundspeed" name="TA_GSP_MAX" documentation="This is a limit on how fast in groundspeeed terrain avoidance will take the vehicle. This is to allow for reliable sensor readings. -1 for disabled.">
-        <field name="Range">10 40</field>
-        <field name="Units">m/s</field>
-        <field name="UnitText">meters per second</field>
-      </param>
-      <param humanName="Groudspeed Airbrake limt" name="TA_GSP_AIRBRAKE" documentation="This is the limit for triggering airbrake to slow groundspeed as a difference between the airspeed and groundspeed. -1 for disabled.">
-        <field name="Range">-1 -10</field>
-        <field name="Units">m/s</field>
-        <field name="UnitText">meters per second</field>
-      </param>
-      <param humanName="CMTC Height" name="TA_CMTC_HGT" documentation="The minimum Height above terrain to maintain when following an AUTO mission or RTL. If zero(0) use TA_PTCH_DOW_MIN.">
-        <field name="Units">m</field>
-        <field name="UnitText">meters</field>
-      </param>
-      <param humanName="CMTC Enable" name="TA_CMTC_ENABLE" documentation="Whether to enable Can't Make That Climb while running Terrain Avoidance">
-        <field name="Range">0 1</field>
-      </param>
-      <param humanName="Frequency to process avoidance" name="TA_UPDATE_RATE" documentation="Avoidance processing rate">
-        <field name="Units">Hz</field>
-        <field name="UnitText">hertz</field>
-      </param>
-      <param humanName="CMTC loiter radius" name="TA_CMTC_RAD" documentation="Use this radius for the loiter when trying to gain altitude. If not set or &lt;=0 use WP_LOITER_RAD">
-        <field name="Units">m</field>
-        <field name="UnitText">meters</field>
-      </param>
-      <param humanName="Follow Target Send Enable" name="FOLT_ENABLE" documentation="Follow Target Send Enable" user="Standard">
-        <values>
-          <value code="0">Disabled</value>
-          <value code="1">Enabled</value>
-        </values>
-      </param>
-      <param humanName="Follow Target Send MAVLink Channel" name="FOLT_MAV_CHAN" documentation="MAVLink channel to which FOLLOW_TARGET should be sent" user="Standard">
-        <field name="Range">0 10</field>
-      </param>
-      <param humanName="AUX function to kill engine" name="THR_KILL_FUNC" documentation="AUX function to kill engine. This can be activated either with a RCn_OPTION and a R/C switch or with a ground station auxilliary function" user="Standard">
-        <field name="Range">300 307</field>
-      </param>
-      <param humanName="PWM on kill active" name="THR_KILL_PWM" documentation="PWM on kill active" user="Standard">
-        <field name="Range">800 2200</field>
-      </param>
-      <param humanName="output channel to change on throttle kill" name="THR_KILL_CHAN" documentation="output channel to change on throttle kill, a value of zero disables the feature" user="Standard">
-        <field name="Range">0 32</field>
-      </param>
-      <param humanName="auxilliary value to kill throttle" name="THR_KILL_VAL" documentation="auxilliary value to kill throttle. Set to 2 to kill the throttle when the auxilliary is high. Set to 0 to kill when auxilliary is low" user="Standard">
-        <field name="Range">0 2</field>
-      </param>
-      <param humanName="throttle kill default value" name="THR_KILL_DEF" documentation="throttle kill default value. The default auxilliary function position on boot" user="Standard">
-        <field name="Range">0 2</field>
-      </param>
-      <param humanName="Force enable High Latency mode" name="RK9_FORCEHL" documentation="Automatically enables High Latency mode if not already enabled" user="Standard">
-        <values>
-          <value code="0">Disabled</value>
-          <value code="1">Enabled</value>
-          <value code="2">Enabled on telemetry loss</value>
-        </values>
-      </param>
-      <param humanName="Update rate" name="RK9_PERIOD" documentation="When in High Latency mode, send Rockblock updates every N seconds" user="Standard">
-        <field name="Range">0 600</field>
-        <field name="Units">s</field>
-        <field name="UnitText">seconds</field>
-      </param>
-      <param humanName="Display Rockblock debugging text" name="RK9_DEBUG" documentation="Sends Rockblock debug text to GCS via statustexts" user="Standard">
-        <values>
-          <value code="0">Disabled</value>
-          <value code="1">Enabled</value>
-        </values>
-      </param>
-      <param humanName="Enable Message transmission" name="RK9_ENABLE" documentation="Enables the Rockblock sending and recieving" user="Standard">
-        <values>
-          <value code="0">Disabled</value>
-          <value code="1">Enabled</value>
-        </values>
-      </param>
-      <param humanName="GCS timeout to start sendin Rockblock messages" name="RK9_TIMEOUT" documentation="If RK9_FORCEHL=2, this is the number of seconds of GCS timeout until High Latency mode is auto-enabled" user="Standard">
-        <field name="Range">0 600</field>
-        <field name="Units">s</field>
-        <field name="UnitText">seconds</field>
-      </param>
-      <param humanName="Rockblock Serial Port" name="RK9_SERPORT" documentation="Serial port number to which the Rockblock is connected.This is the index of the SERIALn_ ports that are set to 28 for &quot;scripting&quot;" user="Standard">
-        <field name="Range">0 8</field>
-      </param>
-      <param humanName="Rockblock Scripting Serial Port" name="RK9_SCRPORT" documentation="Scripting Serial port number to which the Rockblock is connected for HL2 messages This is the index of the SCR_SDEV ports that are set to 2 for &quot;MavlinkHL&quot;" user="Standard">
-        <field name="Range">0 8</field>
-      </param>
-      <param humanName="Rockblock Power Relay" name="RK9_RELAY" documentation="RELAYn output to control Rockblock power. This connects to I_EN on the Rockblock header." user="Standard">
-        <field name="Range">1 8</field>
-      </param>
-      <param humanName="Rockblock booted feedback" name="RK9_BOOTED" documentation="SERVOn GPIO channel that reads the Rockblock booted state. This connects to I_BTD on the Rockblock header. Requires SERVON_FUNCTION=-1" user="Standard">
-        <field name="Range">50 110</field>
-      </param>
-      <param humanName="parameter reversion enable" name="PREV_ENABLE" documentation="Enable parameter reversion system" user="Standard">
-        <values>
-          <value code="0">Disabled</value>
-          <value code="1">Enabled</value>
-        </values>
-      </param>
-      <param humanName="param reversion RC function" name="PREV_RC_FUNC" documentation="RCn_OPTION number to used to trigger parameter reversion" user="Standard">
-</param>
-      <param humanName="Rover Quicktune enable" name="RTUN_ENABLE" documentation="Enable quicktune system" user="Standard">
-        <values>
-          <value code="0">Disabled</value>
-          <value code="1">Enabled</value>
-        </values>
-      </param>
-      <param humanName="Rover Quicktune axes" name="RTUN_AXES" documentation="axes to tune" user="Standard">
-        <bitmask>
-          <bit code="0">Steering</bit>
-          <bit code="1">Speed</bit>
-        </bitmask>
-        <field name="Bitmask">0:Steering,1:Speed</field>
-      </param>
-      <param humanName="Rover Quicktune Steering Rate FeedForward ratio" name="RTUN_STR_FFRATIO" documentation="Ratio between measured response and FF gain. Raise this to get a higher FF gain" user="Standard">
-        <field name="Range">0 1.0</field>
-      </param>
-      <param humanName="Rover Quicktune Steering FF to P ratio" name="RTUN_STR_P_RATIO" documentation="Ratio between steering FF and P gains. Raise this to get a higher P gain, 0 to leave P unchanged" user="Standard">
-        <field name="Range">0 2.0</field>
-      </param>
-      <param humanName="Rover Quicktune Steering FF to I ratio" name="RTUN_STR_I_RATIO" documentation="Ratio between steering FF and I gains. Raise this to get a higher I gain, 0 to leave I unchanged" user="Standard">
-        <field name="Range">0 2.0</field>
-      </param>
-      <param humanName="Rover Quicktune Speed FeedForward (equivalent) ratio" name="RTUN_SPD_FFRATIO" documentation="Ratio between measured response and CRUISE_THROTTLE value. Raise this to get a higher CRUISE_THROTTLE value" user="Standard">
-        <field name="Range">0 1.0</field>
-      </param>
-      <param humanName="Rover Quicktune Speed FF to P ratio" name="RTUN_SPD_P_RATIO" documentation="Ratio between speed FF and P gain. Raise this to get a higher P gain, 0 to leave P unchanged" user="Standard">
-        <field name="Range">0 2.0</field>
-      </param>
-      <param humanName="Rover Quicktune Speed FF to I ratio" name="RTUN_SPD_I_RATIO" documentation="Ratio between speed FF and I gain. Raise this to get a higher I gain, 0 to leave I unchanged" user="Standard">
-        <field name="Range">0 2.0</field>
-      </param>
-      <param humanName="Rover Quicktune auto filter enable" name="RTUN_AUTO_FILTER" documentation="When enabled the PID filter settings are automatically set based on INS_GYRO_FILTER" user="Standard">
-        <values>
-          <value code="0">Disabled</value>
-          <value code="1">Enabled</value>
-        </values>
-      </param>
-      <param humanName="Rover Quicktune auto save" name="RTUN_AUTO_SAVE" documentation="Number of seconds after completion of tune to auto-save. This is useful when using a 2 position switch for quicktune" user="Standard">
-        <field name="Units">s</field>
-        <field name="UnitText">seconds</field>
-      </param>
-      <param humanName="Rover Quicktune RC function" name="RTUN_RC_FUNC" documentation="RCn_OPTION number to use to control tuning stop/start/save" user="Standard">
-        <values>
-          <value code="300">Scripting1</value>
-          <value code="301">Scripting2</value>
-          <value code="302">Scripting3</value>
-          <value code="303">Scripting4</value>
-          <value code="304">Scripting5</value>
-          <value code="305">Scripting6</value>
-          <value code="306">Scripting7</value>
-          <value code="307">Scripting8</value>
-        </values>
-      </param>
-      <param humanName="Rover Quicktune minimum speed for tuning" name="RTUN_SPEED_MIN" documentation="The mimimum speed in m/s required for tuning to start" user="Standard">
-        <field name="Units">m/s</field>
-        <field name="UnitText">meters per second</field>
-        <field name="Range">0.1 0.5</field>
-      </param>
-      <param humanName="enable battery info support" name="BTAG_ENABLE" documentation="enable battery info support" user="Standard">
-        <values>
-          <value code="0">Disabled</value>
-          <value code="1">Enabled</value>
-        </values>
-      </param>
-      <param humanName="max battery cycles" name="BTAG_MAX_CYCLES" documentation="max battery cycles for arming" user="Standard">
+      <param humanName="Mount POI distance max" name="POI_DIST_MAX" documentation="POI's max distance (in meters) from the vehicle" user="Standard">
         <field name="Range">0 10000</field>
-      </param>
-      <param humanName="current battery cycles" name="BTAG_CUR_CYCLES" documentation="this is the highest value for battery cycles for all connected batteries" user="Advanced">
-        <field name="Range">0 10000</field>
-      </param>
-      <param humanName="terrain brake enable" name="TERR_BRK_ENABLE" documentation="terrain brake enable" user="Standard">
-        <values>
-          <value code="0">Disabled</value>
-          <value code="1">Enabled</value>
-        </values>
-      </param>
-      <param humanName="terrain brake altitude" name="TERR_BRK_ALT" documentation="terrain brake altitude. The altitude above the ground below which BRAKE mode will be engaged if in LOITER mode." user="Standard">
-        <field name="Range">1 100</field>
-        <field name="Units">m</field>
-        <field name="UnitText">meters</field>
-      </param>
-      <param humanName="terrain brake home distance" name="TERR_BRK_HDIST" documentation="terrain brake home distance. The distance from home where the auto BRAKE will be enabled. When within this distance of home the script will not activate" user="Standard">
-        <field name="Range">0 1000</field>
-        <field name="Units">m</field>
-        <field name="UnitText">meters</field>
-      </param>
-      <param humanName="terrain brake speed threshold" name="TERR_BRK_SPD" documentation="terrain brake speed threshold. Don't trigger BRAKE if both horizontal speed and descent rate are below this threshold. By setting this to a small value this can be used to allow the user to climb up to a safe altitude in LOITER mode. A value of 0.5 is recommended if you want to use LOITER to recover from an emergency terrain BRAKE mode change." user="Standard">
-        <field name="Range">0 5</field>
-        <field name="Units">m/s</field>
-        <field name="UnitText">meters per second</field>
       </param>
       <param humanName="Quicktune enable" name="QUIK_ENABLE" documentation="Enable quicktune system" user="Standard">
         <values>
@@ -1263,231 +1525,21 @@
         <field name="Units">deg</field>
         <field name="UnitText">degrees</field>
       </param>
-      <param humanName="WinchControl Rate Up" name="WINCH_RATE_UP" documentation="Maximum rate when retracting line" user="Standard">
-        <field name="Range">0.1 5.0</field>
-      </param>
-      <param humanName="WinchControl Rate Down" name="WINCH_RATE_DN" documentation="Maximum rate when releasing line" user="Standard">
-        <field name="Range">0.1 5.0</field>
-      </param>
-      <param humanName="Winch Rate Control RC function" name="WINCH_RC_FUNC" documentation="RCn_OPTION number to use to control winch rate" user="Standard">
-        <values>
-          <value code="300">Scripting1</value>
-          <value code="301">Scripting2</value>
-          <value code="302">Scripting3</value>
-          <value code="303">Scripting4</value>
-          <value code="304">Scripting5</value>
-          <value code="305">Scripting6</value>
-          <value code="306">Scripting7</value>
-          <value code="307">Scripting8</value>
-        </values>
-      </param>
-      <param humanName="DAA Activation" name="DAA_ACT_FN" documentation="Disable the DAA capability or turn it off (defaults to on)">
-        <field name="Range">300 308</field>
-      </param>
-      <param humanName="fence margin" name="DAA_MARGIN_FENCE" documentation="Avoidance margin (m) kept clear of fences. 0 (default) uses the achievable turn radius (from AIRSPEED_CRUISE/ROLL_LIMIT_DEG) with a safety factor, falling back to WP_LOITER_RAD only if no cruise speed is configured yet.">
-        <field name="Units">m</field>
-        <field name="UnitText">meters</field>
-      </param>
-      <param humanName="avoidance probe distance" name="DAA_LKAHD_M" documentation="How far along each candidate heading the bendy ruler probes for a clear path; the second leg probes a further 2x. Not the detection range (DAA_DETECT_M) nor the commanded target distance (DAA_PLAN_M). Keep it at least 3x the turn radius." user="Standard">
-        <field name="Units">m</field>
-        <field name="UnitText">meters</field>
-        <field name="Range">50 2000</field>
-      </param>
-      <param humanName="rate to process avoidance" name="DAA_UPDATE_RATE" documentation="Avoidance processing rate">
-        <field name="Units">Hz</field>
-        <field name="UnitText">hertz</field>
-      </param>
-      <param humanName="Margin for crewed aircraft" name="DAA_MARGIN_CA" documentation="Avoidance margin for crewed aircraft (fixed wing, helicopter, eVTOL) over and above the Well Clear margin AVD_WCLR_XY">
-        <field name="Units">m</field>
-        <field name="UnitText">meters</field>
-      </param>
-      <param humanName="Margin for UAVs/Drones" name="DAA_MARGIN_UAV" documentation="Avoidance radius for UAV/drone (MAVLink sourced)">
-        <field name="Units">m</field>
-        <field name="UnitText">meters</field>
-      </param>
-      <param humanName="Margin for AIS (ships)" name="DAA_MARGIN_AIS" documentation="Avoidance radius for AIS (MAVLink sourced)">
-        <field name="Units">m</field>
-        <field name="UnitText">meters</field>
-      </param>
-      <param humanName="Margin for proximity" name="DAA_MARGIN_PRX" documentation="Avoidance radius for obstacles detected by proximity sensors. Typically pretty close">
-        <field name="Units">m</field>
-        <field name="UnitText">meters</field>
-      </param>
-      <param humanName="DAA margin ratio for BendyRuler to change bearing significantly" name="DAA_BR_RATIO" documentation="DAA BendyRuler will avoid changing bearing unless ratio of previous margin from obstacle (or fence) to present calculated margin is at least this much." user="Standard">
-        <field name="Range">1.1 2</field>
-        <field name="Increment">0.1</field>
-      </param>
-      <param humanName="BendyRuler's bearing change resistance threshold angle" name="DAA_BR_ANGLE" documentation="DAA BendyRuler will resist changing current bearing if the change in bearing is over this angle" user="Standard">
-        <field name="Range">20 180</field>
-        <field name="Increment">5</field>
-      </param>
-      <param humanName="The altitude to loiter to when avoiding a crewed aircraft" name="DAA_AVD_ALT" documentation="DAA will loiter and descent to this altitude if a crewed aircraft is detected within DAA_MARGIN_CA of the vehicle. Ignored if zero (0)." user="Standard">
-        <field name="Range">20 5000</field>
-        <field name="Increment">5</field>
-      </param>
-      <param humanName="The frame of the DAA_AVD_ALT" name="DAA_AVD_ALT_TP" documentation="DAA will loiter and descent to DAA_AVD_ALT in this frame." user="Standard">
-        <values>
-          <value code="0">Absolute</value>
-          <value code="1">Above Home</value>
-          <value code="2">Above Origin</value>
-          <value code="3">Above Terrain</value>
-        </values>
-      </param>
-      <param humanName="Alert for DAA Avoidance" name="DAA_AVD_ALERT" documentation="Alert or not Alert" user="Standard">
-        <values>
-          <value code="0">None</value>
-          <value code="1">Alert</value>
-        </values>
-      </param>
-      <param humanName="Action for DAA Avoidance" name="DAA_AVD_ACTION" documentation="Action for DAA Avoidance" user="Standard">
-        <values>
-          <value code="0">None</value>
-          <value code="1">Avoid</value>
-        </values>
-      </param>
-      <param humanName="Altitude fence avoidance margin" name="DAA_MARGIN_ALT" documentation="Proactive buffer (in metres) inside the safe altitude-fence limits at which DAA starts clamping the commanded altitude. The plane levels off this far inside the safe limit. If both altitude fences are enabled and their DAA buffers overlap, the target is clamped to the midpoint of the core safe band with a reduced buffer. Avoidance kicks in for FENCE_ALT_MAX (FENCE_TYPE bit 0) and/or FENCE_ALT_MIN (FENCE_TYPE bit 3) when enabled." user="Standard">
-        <field name="Units">m</field>
-        <field name="UnitText">meters</field>
-        <field name="Range">0 200</field>
-        <field name="Increment">1</field>
-      </param>
-      <param humanName="Altitude fence avoidance hysteresis" name="DAA_ALT_HYST_M" documentation="Hysteresis band (in metres) for altitude-fence avoidance. Once engaged, avoidance stays engaged until the altitude is this far back inside the safe band, preventing chatter as the plane levels off. Also sets how far before the level-off altitude the notice is announced." user="Standard">
-        <field name="Units">m</field>
-        <field name="UnitText">meters</field>
-        <field name="Range">0 100</field>
-        <field name="Increment">1</field>
-      </param>
-      <param humanName="Altitude fence alert cooldown" name="DAA_ALT_COOL_S" documentation="Minimum time (in seconds) between altitude-fence &quot;levelling off&quot; notices, so brief re-engagements do not re-spam the GCS. Does not affect the avoidance itself." user="Standard">
-        <field name="Units">s</field>
-        <field name="UnitText">seconds</field>
-        <field name="Range">0 120</field>
-        <field name="Increment">1</field>
-      </param>
-      <param humanName="Avoidance heading search increment" name="DAA_HEADING_INC" documentation="Angular step (in degrees) used when searching candidate headings around the target bearing for a collision-free path. Smaller values search more finely but cost more CPU per avoidance update." user="Advanced">
-        <field name="Units">deg</field>
-        <field name="UnitText">degrees</field>
-        <field name="Range">0.5 45</field>
-        <field name="Increment">0.5</field>
-      </param>
-      <param humanName="Minimum wind speed for wind-aware avoidance" name="DAA_WIND_MIN" documentation="Minimum wind speed (in m/s) above which DAA_WIND_MARG widens the fence avoidance margin. Below this threshold the margin is not widened. This threshold does not disable wind modelling in the candidate path." user="Advanced">
-        <field name="Units">m/s</field>
-        <field name="UnitText">meters per second</field>
-        <field name="Range">0 50</field>
-        <field name="Increment">0.5</field>
-      </param>
-      <param humanName="Wind-scaled fence margin" name="DAA_WIND_MARG" documentation="Extra fence avoidance margin added per m/s of wind above DAA_WIND_MIN, in metres per m/s. This widens the commanded standoff from fences in wind so the controller has buffer to absorb cross-track drift and is less likely to be blown across the boundary. 0 disables wind scaling. The extra margin is DAA_WIND_MARG * max(0, wind_speed - DAA_WIND_MIN)." user="Advanced">
-        <field name="Units">s</field>
-        <field name="UnitText">seconds</field>
-        <field name="Range">0 20</field>
-        <field name="Increment">0.5</field>
-      </param>
-      <param humanName="Avoidance heading slew rate" name="DAA_SLEW_DPS" documentation="Maximum rate the commanded avoidance heading is allowed to change, in degrees per second. Rate-limiting the avoidance heading smooths the oscillation a per-cycle bendy ruler produces against moving obstacles and near fences. Bypassed when the estimated time-to-conflict is below DAA_SLEW_URG so an urgent manoeuvre keeps full authority. 0 disables the slew limit." user="Advanced">
-        <field name="Units">deg/s</field>
-        <field name="UnitText">degrees per second</field>
-        <field name="Range">0 90</field>
-        <field name="Increment">1</field>
-      </param>
-      <param humanName="Avoidance slew urgency time" name="DAA_SLEW_URG" documentation="If the estimated time-to-conflict with a moving obstacle is below this, the DAA_SLEW_DPS heading slew limit is bypassed so the aircraft can turn at full authority. 0 always applies the slew limit." user="Advanced">
-        <field name="Units">s</field>
-        <field name="UnitText">seconds</field>
-        <field name="Range">0 20</field>
-        <field name="Increment">0.5</field>
-      </param>
-      <param humanName="Avoidance side hold time" name="DAA_SIDE_HOLD" documentation="Once a left/right avoidance side is committed for an obstacle, the opposite side must be preferred by the bendy ruler for at least this long before the aircraft is allowed to switch sides. This stops the left/right flip-flop when avoiding a moving obstacle. 0 disables side commitment." user="Advanced">
-        <field name="Units">s</field>
-        <field name="UnitText">seconds</field>
-        <field name="Range">0 10</field>
-        <field name="Increment">0.5</field>
-      </param>
-      <param humanName="Avoidance minimum closing speed" name="DAA_CPA_MIN" documentation="Minimum closing speed for a moving obstacle to be treated as a conflict. CPA (Closest Point of Approach) is the predicted minimum separation between the vehicle and a moving obstacle on their current tracks. A moving obstacle whose CPA stays beyond the well-clear distance and which is opening range faster than this is not avoided (it is leaving). 0 removes the minimum closing speed; an opening contact whose CPA remains beyond well clear is still ignored." user="Advanced">
-        <field name="Units">m/s</field>
-        <field name="UnitText">meters per second</field>
-        <field name="Range">0 20</field>
-        <field name="Increment">0.5</field>
-      </param>
-      <param humanName="Trapped-failsafe action" name="DAA_TRAP_ACT" documentation="What to do when the vehicle has been compromised continuously for DAA_TRAP_S - a fence breach, or a crewed aircraft inside the AVD_NMAC_XY/Z near-miss volume. A hung avoidance - running but making no progress toward the navigation target for DAA_HUNG_ALRT_S - is also a compromise, and unlike the fence branch it is never stood down. (Detecting that the bendy ruler is boxed in - no clear heading at all - is a different condition and is not implemented yet.) 0 disables the trapped-failsafe entirely (avoidance just keeps trying). For a VTOL, QLOITER stops forward flight and hovers (zero turn radius) - the safest way out of a tight space. If the aircraft has no VTOL (Q_ENABLE=0) the VTOL options fall back to RTL. Trapped by a fixed obstacle (fence) is sticky (held until the pilot changes mode); trapped by a moving obstacle (a crewed aircraft) recovers to the previous mode after DAA_TRAP_CLR_S. NOTE: the fence branch of the trap stands down when the core fence library will refuse a scripted mode change - i.e. FENCE_ACTION is non-zero AND FENCE_OPTIONS bit0 (DISABLE_MODE_CHANGE) is set - because in that case the core already handles the breach and the trap's mode change would only be denied. The aircraft near-miss branch (AVD_NMAC_XY/Z) is unaffected." user="Standard">
+      <param humanName="Auto land enable" name="ALAND_ENABLE" documentation="enable Auto land script action" user="Standard">
         <values>
           <value code="0">Disabled</value>
-          <value code="1">RTL</value>
-          <value code="2">QRTL</value>
-          <value code="3">QLOITER</value>
-          <value code="4">QLAND</value>
+          <value code="1">Enabled</value>
         </values>
       </param>
-      <param humanName="Trapped-failsafe trigger time" name="DAA_TRAP_S" documentation="The vehicle must be compromised continuously for this long before the DAA_TRAP_ACT failsafe fires - a fence breach, or a crewed aircraft inside the AVD_NMAC_XY/Z near-miss volume. Prevents transient clutter from triggering it." user="Standard">
-        <field name="Units">s</field>
-        <field name="UnitText">seconds</field>
-        <field name="Range">0 30</field>
-        <field name="Increment">0.5</field>
-      </param>
-      <param humanName="Trapped-failsafe recover time" name="DAA_TRAP_CLR_S" documentation="For a trap caused by a MOVING obstacle (a crewed aircraft), resume the previous mode this long after the failsafe fired, on the assumption the obstacle has passed (if it has not, forward flight simply re-triggers the failsafe). A trap caused by a fixed obstacle (fence) is not auto-recovered - it is held until the pilot changes mode." user="Standard">
-        <field name="Units">s</field>
-        <field name="UnitText">seconds</field>
-        <field name="Range">1 60</field>
-        <field name="Increment">1</field>
-      </param>
-      <param humanName="Trapped-failsafe escalation action" name="DAA_TRAP_ESC_ACT" documentation="Action to take when the DAA_TRAP_ACT action would leave the aircraft in the mode it is ALREADY in (e.g. DAA_TRAP_ACT=RTL and the aircraft is already in RTL) - commanding the same mode again would do nothing, so escalate to this instead. Typically the aircraft is trapped mid-RTL and this stops it: QRTL (VTOL return, zero turn radius) or QLOITER (stop &amp; hover) or QLAND. VTOL actions fall back to RTL if there is no VTOL. Set equal to DAA_TRAP_ACT to disable escalation." user="Standard">
-        <values>
-          <value code="1">RTL</value>
-          <value code="2">QRTL</value>
-          <value code="3">QLOITER</value>
-          <value code="4">QLAND</value>
-        </values>
-      </param>
-      <param humanName="Traffic-feed staleness warning threshold" name="DAA_STALE_S" documentation="When avoiding a network-sourced moving obstacle (ADS-B drone/aircraft) whose position has not been updated for longer than this, a &quot;traffic stale&quot; warning is sent to the GCS - the DAA is acting on lagged data, e.g. from an intermittent telemetry/ADS-B link. A &quot;lost&quot; warning is sent if such an obstacle then disappears (pruned). Fences are on-board and never go stale. Set to 0 to disable the warnings." user="Standard">
-        <field name="Units">s</field>
-        <field name="UnitText">seconds</field>
-        <field name="Range">0 30</field>
-      </param>
-      <param humanName="Vertical margin for crewed aircraft" name="DAA_MARGIN_CA_Z" documentation="Vertical avoidance margin for crewed aircraft, over and above the Well Clear vertical separation AVD_WCLR_Z. An aircraft is detected (and the loiter-to-altitude triggered) only while the altitude difference between it and the vehicle is less than AVD_WCLR_Z + this margin. This is the vertical mirror of the horizontal DAA_MARGIN_CA." user="Standard">
+      <param humanName="Final approach waypoint alt" name="ALAND_WP_ALT" documentation="Altitude of final approach waypoint created by script" user="Standard">
+        <field name="Range">1 100</field>
         <field name="Units">m</field>
         <field name="UnitText">meters</field>
-        <field name="Range">0 200</field>
       </param>
-      <param humanName="Aircraft loiter release delay" name="DAA_LTR_COOL_S" documentation="Time the aircraft loiter-to-altitude is held after the aircraft was last detected, before releasing back to the mission. Acts as hysteresis so a briefly-dropped or laggy ADS-B feed cannot thrash the vehicle between GUIDED (loiter) and AUTO (mission). Set to 0 to release as soon as the aircraft is no longer detected." user="Standard">
-        <field name="Units">s</field>
-        <field name="UnitText">seconds</field>
-        <field name="Range">0 60</field>
-      </param>
-      <param humanName="Hung-avoidance alert time" name="DAA_HUNG_ALRT_S" documentation="Avoidance is &quot;hung&quot; when it has run this long without the vehicle getting closer to its navigation target, e.g. a waypoint inside an exclusion-fence standoff that can never be reached while avoiding. Raises a GCS alert, then counts as a compromise for DAA_TRAP_ACT after the DAA_TRAP_S dwell, so with DAA_TRAP_ACT=0 it is alert-only. Never stood down by FENCE_ACTION/FENCE_OPTIONS. Released when the mission moves on or the pilot changes mode. 0 disables. Detects lack of PROGRESS, not being boxed in." user="Standard">
-        <field name="Units">s</field>
-        <field name="UnitText">seconds</field>
-        <field name="Range">0 300</field>
-        <field name="Increment">5</field>
-      </param>
-      <param humanName="Obstacle detection horizon" name="DAA_DETECT_M" documentation="Range within which obstacles are detected and announced. Shortening it costs detection of fences and drones. Crewed traffic is unaffected (AVD_WCLR_XY + DAA_MARGIN_CA). Also sets the altitude-fence anticipation horizon." user="Standard">
+      <param humanName="Final approach waypoint distance" name="ALAND_WP_DIST" documentation="Distance from landing point (HOME) to final approach waypoint created by script in the opposite direction of initial takeoff" user="Standard">
+        <field name="Range">0 1000</field>
         <field name="Units">m</field>
         <field name="UnitText">meters</field>
-        <field name="Range">100 5000</field>
-      </param>
-      <param humanName="Commanded avoidance target distance" name="DAA_PLAN_M" documentation="Minimum distance along the chosen bearing at which the commanded avoidance target is placed. It replaces next_WP_loc, which the mission also uses to decide it has reached or passed the waypoint, so shortening it makes the mission skip waypoints and costs fence clearance. Raise before lowering - see planedaa.md." user="Standard">
-        <field name="Units">m</field>
-        <field name="UnitText">meters</field>
-        <field name="Range">100 2000</field>
-      </param>
-      <param humanName="Crewed-aircraft modified-tau conflict threshold" name="DAA_TAU_S" documentation="A crewed aircraft (not a drone/UAV) is treated as a conflict when its MEASURED range is predicted to cross the AVD_WCLR_XY keep-out radius within this many seconds, using RTCA DO-365C style modified-tau (time to keep-out, not time to zero range). Unlike the drone/general moving-obstacle conflict test, this uses the aircraft's actual measured closing trend rather than its instantaneous velocity, so a contact that is genuinely loitering nearby - whose instantaneous heading sweeps toward you for part of every circle without it ever really closing - is not mistaken for an inbound conflict. An aircraft already inside AVD_WCLR_XY is always a conflict regardless of this setting." user="Advanced">
-        <field name="Units">s</field>
-        <field name="UnitText">seconds</field>
-        <field name="Range">5 120</field>
-        <field name="Increment">1</field>
-      </param>
-      <param humanName="Drone/UAV near-miss horizontal distance" name="DAA_NMAC_UAV_XY" documentation="A drone/UAV (UNCREWED_AIRCRAFT, not a crewed aircraft) closer than this horizontally is a genuine near-miss and, together with DAA_NMAC_UAV_Z, is treated as a compromise by the trapped-failsafe (DAA_TRAP_ACT) the same way a crewed-aircraft near-miss is - regardless of whether ordinary avoidance or the aircraft loiter currently has control of the vehicle. This is the hard danger line, not the normal drone avoidance standoff (AVD_UAV_XY/DAA_MARGIN_UAV) that ordinary avoidance tries to stay outside of - it should be smaller than both." user="Advanced">
-        <field name="Units">m</field>
-        <field name="UnitText">meters</field>
-        <field name="Range">5 100</field>
-        <field name="Increment">1</field>
-      </param>
-      <param humanName="Drone/UAV near-miss vertical distance" name="DAA_NMAC_UAV_Z" documentation="The vertical companion to DAA_NMAC_UAV_XY." user="Advanced">
-        <field name="Units">m</field>
-        <field name="UnitText">meters</field>
-        <field name="Range">2 50</field>
-        <field name="Increment">1</field>
-      </param>
-      <param humanName="Aircraft loiter turn-away quadrant" name="DAA_LTR_SIDE" documentation="The aircraft loiter-to-altitude (DAA_AVD_ALT) normally always loiters right. If the crewed aircraft that triggered it lies within this many degrees to the right of straight ahead (0 = dead ahead), loiter LEFT instead, so the turn banks away from the aircraft's side rather than across its nose. 0 disables this and always loiters right." user="Advanced">
-        <field name="Units">deg</field>
-        <field name="UnitText">degrees</field>
-        <field name="Range">0 180</field>
-        <field name="Increment">5</field>
       </param>
       <param humanName="Angular acceleration limit" name="AEROM_ANG_ACCEL" documentation="Maximum angular acceleration in maneuvers">
         <field name="Units">deg/s/s</field>
@@ -1611,17 +1663,78 @@
       <param humanName="Trik Count" name="TRIK_COUNT" documentation="Number of tricks which can be selected over the range of the trik selection RC channel">
         <field name="Range">1 11</field>
       </param>
-      <param humanName="Enable this script" name="ENABLE" documentation="When set to 0 this script will not run. When set to 1 this script will run." user="Standard">
-        <field name="Range">0 1</field>
+      <param humanName="Number of CircuitStatus monitors" name="DCS_NUM_CIRCUITS" documentation="Number of DroneCAN CircuitStatus battery monitor instances. The per-instance DCSx_ parameters are created based on this value." user="Standard">
+        <field name="Range">0 9</field>
+        <field name="RebootRequired">True</field>
       </param>
-      <param humanName="Index of assigned battery." name="BATT_IDX" documentation="Ensure this battery is configured with `BATT*_MONITOR=29`." user="Standard">
-</param>
-      <param humanName="Measurement correction factor" name="CFACT" documentation="This is multiplicative factor to correct the measured flow. Set to &lt;1 if your sensor measures too high." user="Standard">
-</param>
-      <param humanName="Sensor operating mode" name="MODE" documentation="0: The sensor will save the fuel consumption across power resets. 1: The sensor will reset the power consumption." user="Standard">
-</param>
-      <param humanName="Scripting serial port number" name="PORT" documentation="Which Scripting serial port the sensor is connected at." user="Standard">
-        <field name="Range">1 10</field>
+      <param humanName="CircuitStatus circuit ID" name="DCS1_CIRCUIT_ID" documentation="circuit_id of the CircuitStatus message to use for this instance. Set to -1 to disable." user="Standard">
+        <field name="Range">-1 65535</field>
+      </param>
+      <param humanName="CircuitStatus battery index" name="DCS1_BATT_IDX" documentation="Battery monitor instance to feed with this circuit. Set to 1 for BATT, 2 for BATT2 etc. The corresponding BATTn_MONITOR must be 29 (scripting). Set to 0 to disable." user="Standard">
+        <field name="Range">0 9</field>
+      </param>
+      <param humanName="Enable HFE EFI driver" name="EFI_HFE_ENABLE" documentation="Enable HFE EFI driver" user="Standard">
+        <values>
+          <value code="0">Disabled</value>
+          <value code="1">Enabled</value>
+        </values>
+      </param>
+      <param humanName="HFI EFI Update rate" name="EFI_HFE_RATE_HZ" documentation="HFI EFI Update rate" user="Standard">
+        <field name="Range">0 400</field>
+      </param>
+      <param humanName="HFI EFI ECU index" name="EFI_HFE_ECU_IDX" documentation="HFI EFI ECU index, 0 for automatic" user="Standard">
+        <field name="Range">0 10</field>
+      </param>
+      <param humanName="HFI EFI fuel density" name="EFI_HFE_FUEL_DTY" documentation="HFI EFI fuel density in gram per litre" user="Standard">
+        <field name="Range">0 2000</field>
+      </param>
+      <param humanName="HFI EFI relay index" name="EFI_HFE_REL_IDX" documentation="HFI EFI relay index" user="Standard">
+        <field name="Range">0 10</field>
+      </param>
+      <param humanName="HFI EFI CAN driver" name="EFI_HFE_CANDRV" documentation="HFI EFI CAN driver" user="Standard">
+        <values>
+          <value code="0">None</value>
+          <value code="1">1stCANDriver</value>
+          <value code="2">2ndCanDriver</value>
+        </values>
+      </param>
+      <param humanName="Generator SVFFI enable" name="EFI_SVF_ENABLE" documentation="Enable SVFFI generator support" user="Standard">
+        <values>
+          <value code="0">Disabled</value>
+          <value code="1">Enabled</value>
+        </values>
+      </param>
+      <param humanName="Generator SVFFI arming check" name="EFI_SVF_ARMCHECK" documentation="Check for Generator ARM state before arming" user="Standard">
+        <values>
+          <value code="0">Disabled</value>
+          <value code="1">Enabled</value>
+        </values>
+      </param>
+      <param humanName="Enable NMEA 2000 EFI driver" name="EFI_2K_ENABLE" documentation="Enable NMEA 2000 EFI driver" user="Standard">
+        <values>
+          <value code="0">Disabled</value>
+          <value code="1">Enabled</value>
+        </values>
+      </param>
+      <param humanName="NMEA 2000 CAN driver" name="EFI_2K_CANDRV" documentation="NMEA 2000 CAN driver. Use 1 for first CAN scripting driver, 2 for 2nd driver" user="Standard">
+        <values>
+          <value code="0">Disabled</value>
+          <value code="1">FirstCAN</value>
+          <value code="2">SecondCAN</value>
+        </values>
+      </param>
+      <param humanName="DJIRS2 debug" name="DJIR_DEBUG" documentation="Enable DJIRS2 debug" user="Advanced">
+        <values>
+          <value code="0">Disabled</value>
+          <value code="1">Enabled</value>
+          <value code="2">Enabled with attitude reporting</value>
+        </values>
+      </param>
+      <param humanName="DJIRS2 upside down" name="DJIR_UPSIDEDOWN" documentation="DJIRS2 upside down" user="Standard">
+        <values>
+          <value code="0">Right side up</value>
+          <value code="1">Upside down</value>
+        </values>
       </param>
       <param humanName="EFI INF-Inject enable" name="EFI_INF_ENABLE" documentation="Enable EFI INF-Inject driver" user="Standard">
         <values>
@@ -1642,198 +1755,6 @@
       </param>
       <param humanName="EFI INF-Inject ignition aux function" name="EFI_INF_IGN_AUX" documentation="EFI INF throttle ignition aux function" user="Standard">
 </param>
-      <param humanName="Mask of UltraMotion servos" name="UM_SERVO_MASK" documentation="Mask of UltraMotion servos" user="Standard">
-        <bitmask>
-          <bit code="0">SERVO1</bit>
-          <bit code="1">SERVO2</bit>
-          <bit code="2">SERVO3</bit>
-          <bit code="3">SERVO4</bit>
-          <bit code="4">SERVO5</bit>
-          <bit code="5">SERVO6</bit>
-          <bit code="6">SERVO7</bit>
-          <bit code="7">SERVO8</bit>
-          <bit code="8">SERVO9</bit>
-          <bit code="9">SERVO10</bit>
-          <bit code="10">SERVO11</bit>
-          <bit code="11">SERVO12</bit>
-        </bitmask>
-        <field name="Bitmask">0:SERVO1,1:SERVO2,2:SERVO3,3:SERVO4,4:SERVO5,5:SERVO6,6:SERVO7,7:SERVO8,8:SERVO9,9:SERVO10,10:SERVO11,11:SERVO12</field>
-      </param>
-      <param humanName="Set CAN driver" name="UM_CANDRV" documentation="Set CAN driver" user="Standard">
-        <values>
-          <value code="0">None</value>
-          <value code="1">1stCANDriver</value>
-          <value code="2">2ndCanDriver</value>
-        </values>
-      </param>
-      <param humanName="Update rate for UltraMotion servos" name="UM_RATE_HZ" documentation="Update rate for UltraMotion servos" user="Standard">
-        <field name="Units">Hz</field>
-        <field name="UnitText">hertz</field>
-        <field name="Range">1 400</field>
-      </param>
-      <param humanName="Optional settings" name="UM_OPTIONS" documentation="Optional settings" user="Standard">
-        <bitmask>
-          <bit code="1">ParseTelemetry</bit>
-          <bit code="2">SendPosAsNamedValueFloat</bit>
-        </bitmask>
-        <field name="Bitmask">1:ParseTelemetry,2:SendPosAsNamedValueFloat</field>
-      </param>
-      <param humanName="EFI DLA enable" name="EFI_DLA_ENABLE" documentation="Enable EFI DLA driver" user="Standard">
-        <values>
-          <value code="0">Disabled</value>
-          <value code="1">Enabled</value>
-        </values>
-      </param>
-      <param humanName="EFI DLA fuel scale" name="EFI_DLA_LPS" documentation="EFI DLA litres of fuel per second of injection time" user="Standard">
-        <field name="Range">0.00001 1</field>
-        <field name="Units">litres</field>
-        <field name="UnitText">litres</field>
-      </param>
-      <param humanName="Hobbywing ESC Enable" name="ESC_HW_ENABLE" documentation="Enable Hobbywing ESC telemetry" user="Standard">
-        <values>
-          <value code="0">Disabled</value>
-          <value code="1">Enabled</value>
-        </values>
-      </param>
-      <param humanName="Hobbywing ESC motor poles" name="ESC_HW_POLES" documentation="Number of motor poles for eRPM scaling" user="Standard">
-        <field name="Range">1 50</field>
-      </param>
-      <param humanName="Hobbywing ESC motor offset" name="ESC_HW_OFS" documentation="Motor number offset of first ESC" user="Standard">
-        <field name="Range">0 31</field>
-      </param>
-      <param humanName="Enable ANX battery support" name="BATT_ANX_ENABLE" documentation="Enable ANX battery support" user="Standard">
-        <values>
-          <value code="0">Disabled</value>
-          <value code="1">Enabled</value>
-        </values>
-      </param>
-      <param humanName="Set ANX CAN driver" name="BATT_ANX_CANDRV" documentation="Set ANX CAN driver" user="Standard">
-        <values>
-          <value code="0">None</value>
-          <value code="1">1stCANDriver</value>
-          <value code="2">2ndCanDriver</value>
-        </values>
-      </param>
-      <param humanName="ANX CAN battery index" name="BATT_ANX_INDEX" documentation="ANX CAN battery index" user="Standard">
-        <field name="Range">1 10</field>
-      </param>
-      <param humanName="LTE Enable" name="LTE_ENABLE" documentation="Enable or disable the LTE modem driver" user="Standard">
-        <values>
-          <value code="0">Disabled</value>
-          <value code="1">Enabled</value>
-        </values>
-      </param>
-      <param humanName="Serial Port" name="LTE_SERPORT" documentation="Serial port to use for the LTE modem. This is the index of the SERIALn_ ports that are set to 28 for &quot;scripting&quot;" user="Standard">
-        <field name="Range">0 8</field>
-      </param>
-      <param humanName="Scripting Serial Port" name="LTE_SCRPORT" documentation="Scripting Serial port to use for the LTE modem. This is the index of the SCR_SDEV ports that are set to 2 for &quot;MAVLink2&quot;" user="Standard">
-        <field name="Range">0 8</field>
-      </param>
-      <param humanName="Server IP 0" name="LTE_SERVER_IP0" documentation="First octet of the server IP address to connect to" user="Standard">
-        <field name="Range">0 255</field>
-      </param>
-      <param humanName="Server IP 1" name="LTE_SERVER_IP1" documentation="Second octet of the server IP address to connect to" user="Standard">
-        <field name="Range">0 255</field>
-      </param>
-      <param humanName="Server IP 2" name="LTE_SERVER_IP2" documentation="Third octet of the server IP address to connect to" user="Standard">
-        <field name="Range">0 255</field>
-      </param>
-      <param humanName="Server IP 3" name="LTE_SERVER_IP3" documentation="Fourth octet of the server IP address to connect to" user="Standard">
-        <field name="Range">0 255</field>
-      </param>
-      <param humanName="Server Port" name="LTE_SERVER_PORT" documentation="IPv4 Port of the server to connect to" user="Standard">
-        <field name="Range">1 65525</field>
-      </param>
-      <param humanName="Serial Baud Rate" name="LTE_BAUD" documentation="Baud rate for the serial port to the LTE modem when connected. Initial power on baudrate is in LTE_IBAUD" user="Standard">
-        <values>
-          <value code="19200">19200</value>
-          <value code="38400">38400</value>
-          <value code="57600">57600</value>
-          <value code="115200">115200</value>
-          <value code="230400">230400</value>
-          <value code="460800">460800</value>
-          <value code="921600">921600</value>
-          <value code="3686400">3686400</value>
-        </values>
-      </param>
-      <param humanName="Timeout" name="LTE_TIMEOUT" documentation="Timeout in seconds for the LTE connection. If no data is received for this time, the connection will be reset. A value of zero disables the timeout" user="Standard">
-        <field name="Range">0 60</field>
-        <field name="Units">s</field>
-        <field name="UnitText">seconds</field>
-      </param>
-      <param humanName="LTE protocol" name="LTE_PROTOCOL" documentation="The protocol that we will use in communication with the LTE modem. If this is PPP then the LTE_SERVER parameters are not used and instead a PPP connection will be established and you should use the NET_ parameters to enable network ports. If this is MAVLink2 then the LTE_SERVER parameters are used to create a TCP or UDP connection to a single server." user="Standard">
-        <values>
-          <value code="2">MavLink2</value>
-          <value code="48">PPP</value>
-        </values>
-      </param>
-      <param humanName="LTE options" name="LTE_OPTIONS" documentation="Options to control the LTE modem driver. If VerboseSignalInfoGCS is set then additional NAMED_VALUE_FLOAT values are sent with verbose signal information" user="Standard">
-        <bitmask>
-          <bit code="0">LogAllData</bit>
-          <bit code="1">VerboseSignalInfoGCS</bit>
-          <bit code="2">DisableMultiplexing</bit>
-          <bit code="3">DisableSignalQueries</bit>
-          <bit code="4">UseTCP</bit>
-        </bitmask>
-        <field name="Bitmask">0:LogAllData,1:VerboseSignalInfoGCS,2:DisableMultiplexing,3:DisableSignalQueries,4:UseTCP</field>
-      </param>
-      <param humanName="LTE initial baudrate" name="LTE_IBAUD" documentation="This is the initial baud rate on power on for the modem. This is set in the modem with the AT+IREX=baud command" user="Standard">
-        <values>
-          <value code="19200">19200</value>
-          <value code="38400">38400</value>
-          <value code="57600">57600</value>
-          <value code="115200">115200</value>
-          <value code="230400">230400</value>
-          <value code="460800">460800</value>
-          <value code="921600">921600</value>
-          <value code="3686400">3686400</value>
-        </values>
-      </param>
-      <param humanName="LTE operator selection" name="LTE_MCCMNC" documentation="This allows selection of network operator" user="Standard">
-        <values>
-          <value code="-1">NoChange</value>
-          <value code="0">Default</value>
-          <value code="50501">AU-Telstra</value>
-          <value code="50502">AU-Optus</value>
-          <value code="50503">AU-Vodafone</value>
-        </values>
-      </param>
-      <param humanName="Max transmit rate" name="LTE_TX_RATE" documentation="Maximum data transmit rate to the modem in bytes/second. Use zero for unlimited" user="Standard">
-</param>
-      <param humanName="LTE band selection" name="LTE_BAND" documentation="This allows selection of LTE band. A value of -1 means no band setting change is made. A value of 0 sets all bands. Otherwise the specified band is set." user="Standard">
-        <field name="Range">-1 50</field>
-      </param>
-      <param humanName="EFI DLA64 enable" name="EFI_DLA64_ENABLE" documentation="Enable EFI DLA64 driver" user="Standard">
-        <values>
-          <value code="0">Disabled</value>
-          <value code="1">Enabled</value>
-        </values>
-      </param>
-      <param humanName="DJIRS2 debug" name="DJIR_DEBUG" documentation="Enable DJIRS2 debug" user="Advanced">
-        <values>
-          <value code="0">Disabled</value>
-          <value code="1">Enabled</value>
-          <value code="2">Enabled with attitude reporting</value>
-        </values>
-      </param>
-      <param humanName="DJIRS2 upside down" name="DJIR_UPSIDEDOWN" documentation="DJIRS2 upside down" user="Standard">
-        <values>
-          <value code="0">Right side up</value>
-          <value code="1">Upside down</value>
-        </values>
-      </param>
-      <param humanName="Generator SVFFI enable" name="EFI_SVF_ENABLE" documentation="Enable SVFFI generator support" user="Standard">
-        <values>
-          <value code="0">Disabled</value>
-          <value code="1">Enabled</value>
-        </values>
-      </param>
-      <param humanName="Generator SVFFI arming check" name="EFI_SVF_ARMCHECK" documentation="Check for Generator ARM state before arming" user="Standard">
-        <values>
-          <value code="0">Disabled</value>
-          <value code="1">Enabled</value>
-        </values>
-      </param>
       <param humanName="Enable SkyPower EFI support" name="EFI_SP_ENABLE" documentation="Enable SkyPower EFI support" user="Standard">
         <values>
           <value code="0">Disabled</value>
@@ -1926,28 +1847,153 @@
         <field name="Units">s</field>
         <field name="UnitText">seconds</field>
       </param>
-      <param humanName="Enable NMEA 2000 EFI driver" name="EFI_2K_ENABLE" documentation="Enable NMEA 2000 EFI driver" user="Standard">
+      <param humanName="LTE Enable" name="LTE_ENABLE" documentation="Enable or disable the LTE modem driver" user="Standard">
         <values>
           <value code="0">Disabled</value>
           <value code="1">Enabled</value>
         </values>
       </param>
-      <param humanName="NMEA 2000 CAN driver" name="EFI_2K_CANDRV" documentation="NMEA 2000 CAN driver. Use 1 for first CAN scripting driver, 2 for 2nd driver" user="Standard">
+      <param humanName="Serial Port" name="LTE_SERPORT" documentation="Serial port to use for the LTE modem. This is the index of the SERIALn_ ports that are set to 28 for &quot;scripting&quot;" user="Standard">
+        <field name="Range">0 8</field>
+      </param>
+      <param humanName="Scripting Serial Port" name="LTE_SCRPORT" documentation="Scripting Serial port to use for the LTE modem. This is the index of the SCR_SDEV ports that are set to 2 for &quot;MAVLink2&quot;" user="Standard">
+        <field name="Range">0 8</field>
+      </param>
+      <param humanName="Server IP 0" name="LTE_SERVER_IP0" documentation="First octet of the server IP address to connect to" user="Standard">
+        <field name="Range">0 255</field>
+      </param>
+      <param humanName="Server IP 1" name="LTE_SERVER_IP1" documentation="Second octet of the server IP address to connect to" user="Standard">
+        <field name="Range">0 255</field>
+      </param>
+      <param humanName="Server IP 2" name="LTE_SERVER_IP2" documentation="Third octet of the server IP address to connect to" user="Standard">
+        <field name="Range">0 255</field>
+      </param>
+      <param humanName="Server IP 3" name="LTE_SERVER_IP3" documentation="Fourth octet of the server IP address to connect to" user="Standard">
+        <field name="Range">0 255</field>
+      </param>
+      <param humanName="Server Port" name="LTE_SERVER_PORT" documentation="IPv4 Port of the server to connect to" user="Standard">
+        <field name="Range">1 65525</field>
+      </param>
+      <param humanName="Serial Baud Rate" name="LTE_BAUD" documentation="Baud rate for the serial port to the LTE modem when connected. Initial power on baudrate is in LTE_IBAUD" user="Standard">
         <values>
-          <value code="0">Disabled</value>
-          <value code="1">FirstCAN</value>
-          <value code="2">SecondCAN</value>
+          <value code="19200">19200</value>
+          <value code="38400">38400</value>
+          <value code="57600">57600</value>
+          <value code="115200">115200</value>
+          <value code="230400">230400</value>
+          <value code="460800">460800</value>
+          <value code="921600">921600</value>
+          <value code="3686400">3686400</value>
         </values>
       </param>
-      <param humanName="Number of CircuitStatus monitors" name="DCS_NUM_CIRCUITS" documentation="Number of DroneCAN CircuitStatus battery monitor instances. The per-instance DCSx_ parameters are created based on this value." user="Standard">
-        <field name="Range">0 9</field>
-        <field name="RebootRequired">True</field>
+      <param humanName="Timeout" name="LTE_TIMEOUT" documentation="Timeout in seconds for the LTE connection. If no data is received for this time, the connection will be reset. A value of zero disables the timeout" user="Standard">
+        <field name="Range">0 60</field>
+        <field name="Units">s</field>
+        <field name="UnitText">seconds</field>
       </param>
-      <param humanName="CircuitStatus circuit ID" name="DCS1_CIRCUIT_ID" documentation="circuit_id of the CircuitStatus message to use for this instance. Set to -1 to disable." user="Standard">
-        <field name="Range">-1 65535</field>
+      <param humanName="LTE protocol" name="LTE_PROTOCOL" documentation="The protocol that we will use in communication with the LTE modem. If this is PPP then the LTE_SERVER parameters are not used and instead a PPP connection will be established and you should use the NET_ parameters to enable network ports. If this is MAVLink2 then the LTE_SERVER parameters are used to create a TCP or UDP connection to a single server." user="Standard">
+        <values>
+          <value code="2">MavLink2</value>
+          <value code="48">PPP</value>
+        </values>
       </param>
-      <param humanName="CircuitStatus battery index" name="DCS1_BATT_IDX" documentation="Battery monitor instance to feed with this circuit. Set to 1 for BATT, 2 for BATT2 etc. The corresponding BATTn_MONITOR must be 29 (scripting). Set to 0 to disable." user="Standard">
-        <field name="Range">0 9</field>
+      <param humanName="LTE options" name="LTE_OPTIONS" documentation="Options to control the LTE modem driver. If VerboseSignalInfoGCS is set then additional NAMED_VALUE_FLOAT values are sent with verbose signal information" user="Standard">
+        <bitmask>
+          <bit code="0">LogAllData</bit>
+          <bit code="1">VerboseSignalInfoGCS</bit>
+          <bit code="2">DisableMultiplexing</bit>
+          <bit code="3">DisableSignalQueries</bit>
+          <bit code="4">UseTCP</bit>
+        </bitmask>
+        <field name="Bitmask">0:LogAllData,1:VerboseSignalInfoGCS,2:DisableMultiplexing,3:DisableSignalQueries,4:UseTCP</field>
+      </param>
+      <param humanName="LTE initial baudrate" name="LTE_IBAUD" documentation="This is the initial baud rate on power on for the modem. This is set in the modem with the AT+IREX=baud command" user="Standard">
+        <values>
+          <value code="19200">19200</value>
+          <value code="38400">38400</value>
+          <value code="57600">57600</value>
+          <value code="115200">115200</value>
+          <value code="230400">230400</value>
+          <value code="460800">460800</value>
+          <value code="921600">921600</value>
+          <value code="3686400">3686400</value>
+        </values>
+      </param>
+      <param humanName="LTE operator selection" name="LTE_MCCMNC" documentation="This allows selection of network operator" user="Standard">
+        <values>
+          <value code="-1">NoChange</value>
+          <value code="0">Default</value>
+          <value code="50501">AU-Telstra</value>
+          <value code="50502">AU-Optus</value>
+          <value code="50503">AU-Vodafone</value>
+        </values>
+      </param>
+      <param humanName="Max transmit rate" name="LTE_TX_RATE" documentation="Maximum data transmit rate to the modem in bytes/second. Use zero for unlimited" user="Standard">
+</param>
+      <param humanName="LTE band selection" name="LTE_BAND" documentation="This allows selection of LTE band. A value of -1 means no band setting change is made. A value of 0 sets all bands. Otherwise the specified band is set." user="Standard">
+        <field name="Range">-1 50</field>
+      </param>
+      <param humanName="Enable this script" name="ENABLE" documentation="When set to 0 this script will not run. When set to 1 this script will run." user="Standard">
+        <field name="Range">0 1</field>
+      </param>
+      <param humanName="Index of assigned battery." name="BATT_IDX" documentation="Ensure this battery is configured with `BATT*_MONITOR=29`." user="Standard">
+</param>
+      <param humanName="Measurement correction factor" name="CFACT" documentation="This is multiplicative factor to correct the measured flow. Set to &lt;1 if your sensor measures too high." user="Standard">
+</param>
+      <param humanName="Sensor operating mode" name="MODE" documentation="0: The sensor will save the fuel consumption across power resets. 1: The sensor will reset the power consumption." user="Standard">
+</param>
+      <param humanName="Scripting serial port number" name="PORT" documentation="Which Scripting serial port the sensor is connected at." user="Standard">
+        <field name="Range">1 10</field>
+      </param>
+      <param humanName="Torqeedo TorqLink Enable" name="TRQL_ENABLE" documentation="Torqeedo TorqLink Enable" user="Standard">
+        <values>
+          <value code="0">Disabled</value>
+          <value code="1">Enabled</value>
+        </values>
+      </param>
+      <param humanName="Torqeedo TorqLink Debug Level" name="TRQL_DEBUG" documentation="Torqeedo TorqLink Debug Level" user="Standard">
+        <values>
+          <value code="0">None</value>
+          <value code="1">Low</value>
+          <value code="2">Medium</value>
+          <value code="3">High</value>
+        </values>
+      </param>
+      <param humanName="Mask of UltraMotion servos" name="UM_SERVO_MASK" documentation="Mask of UltraMotion servos" user="Standard">
+        <bitmask>
+          <bit code="0">SERVO1</bit>
+          <bit code="1">SERVO2</bit>
+          <bit code="2">SERVO3</bit>
+          <bit code="3">SERVO4</bit>
+          <bit code="4">SERVO5</bit>
+          <bit code="5">SERVO6</bit>
+          <bit code="6">SERVO7</bit>
+          <bit code="7">SERVO8</bit>
+          <bit code="8">SERVO9</bit>
+          <bit code="9">SERVO10</bit>
+          <bit code="10">SERVO11</bit>
+          <bit code="11">SERVO12</bit>
+        </bitmask>
+        <field name="Bitmask">0:SERVO1,1:SERVO2,2:SERVO3,3:SERVO4,4:SERVO5,5:SERVO6,6:SERVO7,7:SERVO8,8:SERVO9,9:SERVO10,10:SERVO11,11:SERVO12</field>
+      </param>
+      <param humanName="Set CAN driver" name="UM_CANDRV" documentation="Set CAN driver" user="Standard">
+        <values>
+          <value code="0">None</value>
+          <value code="1">1stCANDriver</value>
+          <value code="2">2ndCanDriver</value>
+        </values>
+      </param>
+      <param humanName="Update rate for UltraMotion servos" name="UM_RATE_HZ" documentation="Update rate for UltraMotion servos" user="Standard">
+        <field name="Units">Hz</field>
+        <field name="UnitText">hertz</field>
+        <field name="Range">1 400</field>
+      </param>
+      <param humanName="Optional settings" name="UM_OPTIONS" documentation="Optional settings" user="Standard">
+        <bitmask>
+          <bit code="1">ParseTelemetry</bit>
+          <bit code="2">SendPosAsNamedValueFloat</bit>
+        </bitmask>
+        <field name="Bitmask">1:ParseTelemetry,2:SendPosAsNamedValueFloat</field>
       </param>
       <param humanName="Enable Halo6000 EFI driver" name="EFI_H6K_ENABLE" documentation="Enable Halo6000 EFI driver" user="Standard">
         <values>
@@ -1983,43 +2029,49 @@
         <field name="Units">litres</field>
         <field name="UnitText">litres</field>
       </param>
-      <param humanName="Enable HFE EFI driver" name="EFI_HFE_ENABLE" documentation="Enable HFE EFI driver" user="Standard">
+      <param humanName="EFI DLA enable" name="EFI_DLA_ENABLE" documentation="Enable EFI DLA driver" user="Standard">
         <values>
           <value code="0">Disabled</value>
           <value code="1">Enabled</value>
         </values>
       </param>
-      <param humanName="HFI EFI Update rate" name="EFI_HFE_RATE_HZ" documentation="HFI EFI Update rate" user="Standard">
-        <field name="Range">0 400</field>
+      <param humanName="EFI DLA fuel scale" name="EFI_DLA_LPS" documentation="EFI DLA litres of fuel per second of injection time" user="Standard">
+        <field name="Range">0.00001 1</field>
+        <field name="Units">litres</field>
+        <field name="UnitText">litres</field>
       </param>
-      <param humanName="HFI EFI ECU index" name="EFI_HFE_ECU_IDX" documentation="HFI EFI ECU index, 0 for automatic" user="Standard">
-        <field name="Range">0 10</field>
+      <param humanName="Enable ANX battery support" name="BATT_ANX_ENABLE" documentation="Enable ANX battery support" user="Standard">
+        <values>
+          <value code="0">Disabled</value>
+          <value code="1">Enabled</value>
+        </values>
       </param>
-      <param humanName="HFI EFI fuel density" name="EFI_HFE_FUEL_DTY" documentation="HFI EFI fuel density in gram per litre" user="Standard">
-        <field name="Range">0 2000</field>
-      </param>
-      <param humanName="HFI EFI relay index" name="EFI_HFE_REL_IDX" documentation="HFI EFI relay index" user="Standard">
-        <field name="Range">0 10</field>
-      </param>
-      <param humanName="HFI EFI CAN driver" name="EFI_HFE_CANDRV" documentation="HFI EFI CAN driver" user="Standard">
+      <param humanName="Set ANX CAN driver" name="BATT_ANX_CANDRV" documentation="Set ANX CAN driver" user="Standard">
         <values>
           <value code="0">None</value>
           <value code="1">1stCANDriver</value>
           <value code="2">2ndCanDriver</value>
         </values>
       </param>
-      <param humanName="Torqeedo TorqLink Enable" name="TRQL_ENABLE" documentation="Torqeedo TorqLink Enable" user="Standard">
+      <param humanName="ANX CAN battery index" name="BATT_ANX_INDEX" documentation="ANX CAN battery index" user="Standard">
+        <field name="Range">1 10</field>
+      </param>
+      <param humanName="Hobbywing ESC Enable" name="ESC_HW_ENABLE" documentation="Enable Hobbywing ESC telemetry" user="Standard">
         <values>
           <value code="0">Disabled</value>
           <value code="1">Enabled</value>
         </values>
       </param>
-      <param humanName="Torqeedo TorqLink Debug Level" name="TRQL_DEBUG" documentation="Torqeedo TorqLink Debug Level" user="Standard">
+      <param humanName="Hobbywing ESC motor poles" name="ESC_HW_POLES" documentation="Number of motor poles for eRPM scaling" user="Standard">
+        <field name="Range">1 50</field>
+      </param>
+      <param humanName="Hobbywing ESC motor offset" name="ESC_HW_OFS" documentation="Motor number offset of first ESC" user="Standard">
+        <field name="Range">0 31</field>
+      </param>
+      <param humanName="EFI DLA64 enable" name="EFI_DLA64_ENABLE" documentation="Enable EFI DLA64 driver" user="Standard">
         <values>
-          <value code="0">None</value>
-          <value code="1">Low</value>
-          <value code="2">Medium</value>
-          <value code="3">High</value>
+          <value code="0">Disabled</value>
+          <value code="1">Enabled</value>
         </values>
       </param>
       <param humanName="TOFSENSE-M to be used as Proximity sensor" name="TOFSENSE_PRX" documentation="Set 0 if sensor is to be used as a 1-D rangefinder (minimum of all distances will be sent, typically used for height detection). Set 1 if it should be used as a 3-D proximity device (Eg. Obstacle Avoidance)" user="Standard">
